@@ -296,6 +296,18 @@ return array(
 		'subscription_management' => '구독 관리',
 		'subscription_tools' => '구독 도구',
 	),
+	'priority' => array(
+		'_' => '표시',
+		'category' => '피드가 속한 카테고리에만 표시하기',
+		'feed' => 'Show in its feed',	// TODO
+		'hidden' => '표시하지 않음',
+		'important' => '중요 피드에서 표시',
+		'main_stream' => '메인 스트림에 표시하기',
+		'use_category_setting' => array(
+			'_' => 'Use category setting',	// TODO
+			'help' => 'Category setting: %s',	// TODO
+		),
+	),
 	'tag' => array(
 		'auto_label' => '새 기사에 이 라벨 추가',
 		'name' => '이름',
