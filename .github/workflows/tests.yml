@@ -2,9 +2,9 @@ name: Automated tests
 
 on:
   push:
-    branches: [ edge ]
+    branches: [ edge, "integration-tests-ci-*" ]
   pull_request:
-    branches: [ edge ]
+    branches: [ edge, "integration-tests-ci-*" ]
 
 permissions:
   contents: read

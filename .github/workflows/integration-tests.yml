@@ -2,9 +2,9 @@ name: Integration tests
 
 on:
   push:
-    branches: [ edge ]
+    branches: [ edge, "integration-tests-ci-*" ]
   pull_request:
-    branches: [ edge ]
+    branches: [ edge, "integration-tests-ci-*" ]
   workflow_dispatch:
 
 permissions:
