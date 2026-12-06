@@ -196,6 +196,15 @@ cd /usr/share/FreshRSS
 # -g, --generate-readme generate translation progress section in readme.
 ```
 
+### Development
+
+```sh
+gh issue view 7923 --repo FreshRSS/FreshRSS --json body --jq .body > body.md
+./cli/todo-tracker.php --body-file body.md --dry-run
+# Show the list of TODO and FIXME comments of issue #7923, as updated by `.github/workflows/todo-tracker.yml`, and its diff.
+# See `./cli/todo-tracker.php --help` for the other options.
+```
+
 ## Note about cron
 
 Some commands display information on standard error; cron will send an email with this information every time the command will be executed (exited zero or non-zero).

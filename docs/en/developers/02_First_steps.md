@@ -317,3 +317,13 @@ $variable = [
 	"value 3",
 ];
 ```
+
+### TODO and FIXME comments
+
+The `TODO` and `FIXME` comments of the code (in `app/`, `cli/`, `lib/`, `p/`, `Makefile`, and the PHP and NEON files at the root) are listed in [issue #7923](https://github.com/FreshRSS/FreshRSS/issues/7923),
+which is updated automatically by [`todo-tracker.yml`](https://github.com/FreshRSS/FreshRSS/blob/edge/.github/workflows/todo-tracker.yml) when they are added or removed in `edge`.
+To be listed well:
+
+- Write the comment on the same line as the marker, e.g. `// TODO: Delete old favicons`, `# TODO: …`, `/* FIXME: … */`, or `@todo …` in a PHPDoc.
+- Make the text explain the task on its own, since only that line is shown in the issue, and mention a related issue if there is one, e.g. `// TODO: Support multiple streams (#1234)`.
+- Changing the text of a comment lists it as a new item, and the old text as completed: keep the text when moving code around.
