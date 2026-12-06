@@ -21,6 +21,9 @@ wget -O phpunit.phar https://phar.phpunit.de/phpunit-10.phar
 php phpunit.phar --bootstrap bootstrap.php
 ```
 
+Integration tests are in [`integration/`](./integration/) (`make test-integration`),
+and use the test fixtures of [`fixtures/`](./fixtures/), see the [documentation about integration tests](../docs/en/developers/03_Running_tests.md#integration-tests).
+
 The `shellchecks.sh` script is used to safeguard shell scripts from common
 shell script bugs and to ensure a consistent style.
 It requires [ShellCheck](https://www.shellcheck.net/) and [shfmt](https://github.com/mvdan/sh).

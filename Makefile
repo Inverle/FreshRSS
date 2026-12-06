@@ -10,8 +10,13 @@ NETWORK ?= freshrss-network
 # PHP versions tested by test-all-php-versions
 PHP_VERSIONS ?= 8.2 8.3 8.4 8.5 8.6
 
-# PostgreSQL database used by test-all-php-versions
+# PostgreSQL database used by test-all-php-versions and test-integration
 TESTS_PGSQL_IMAGE ?= postgres:19-alpine
+# MariaDB database used by test-integration
+TESTS_MYSQL_IMAGE ?= mariadb:lts
+
+# Database of test-integration: sqlite, pgsql, mysql
+DB ?= sqlite
 
 # detect docker or podman
 DOCKER ?= $(shell which docker 2>/dev/null || which podman 2>/dev/null)
@@ -110,7 +115,7 @@ lint-fix: bin/phpcbf ## Fix the errors detected by the linter
 
 .PHONY: test
 test: bin/phpunit ## Run the PHP test suite
-	$(PHP) bin/phpunit --bootstrap ./tests/bootstrap.php ./tests
+	$(PHP) bin/phpunit --testsuite default
 
 bin/composer:
 	mkdir -p bin/
@@ -206,6 +211,42 @@ test-all-php-versions: ## Run the test suite with every supported PHP version (D
 			docker.io/freshrss/tests:php$$v \
 			sh -c "php --version | head -1 ; bin/composer test" ; \
 	done
+
+.PHONY: test-integration
+test-integration: bin/phpunit ## Run the integration tests (DB=sqlite|pgsql|mysql, the latter two in a temporary Docker container)
+ifeq ($(DB),sqlite)
+	$(PHP) bin/phpunit --testsuite integration
+else ifdef NO_DOCKER
+	FRESHRSS_INTEGRATION_DB=$(DB) $(PHP) bin/phpunit --testsuite integration
+else
+	@set -eu; \
+	name=freshrss-it-$$(head -c 4 /dev/urandom | od -An -tx1 | tr -d ' \n'); \
+	cleanup() { $(DOCKER) rm --force $$name-db >/dev/null 2>&1 || true; $(DOCKER) network rm $$name >/dev/null 2>&1 || true; }; \
+	trap cleanup EXIT INT TERM; \
+	$(DOCKER) network create $$name >/dev/null; \
+	if [ '$(DB)' = pgsql ]; then \
+		$(DOCKER) run --detach --rm --name $$name-db --network $$name --env POSTGRES_USER=freshrss --env POSTGRES_PASSWORD=freshrss \
+			--env POSTGRES_DB=freshrss --health-cmd 'pg_isready -U freshrss' --health-interval 1s $(TESTS_PGSQL_IMAGE) >/dev/null; \
+	elif [ '$(DB)' = mysql ]; then \
+		$(DOCKER) run --detach --rm --name $$name-db --network $$name --env MARIADB_USER=freshrss --env MARIADB_PASSWORD=freshrss \
+			--env MARIADB_DATABASE=freshrss --env MARIADB_RANDOM_ROOT_PASSWORD=1 \
+			--health-cmd 'healthcheck.sh --connect --innodb_initialized' --health-interval 1s $(TESTS_MYSQL_IMAGE) >/dev/null; \
+	else \
+		echo 'DB must be sqlite, pgsql, or mysql.' >&2; exit 1; \
+	fi; \
+	i=0; until [ "$$($(DOCKER) inspect --format '{{.State.Health.Status}}' $$name-db)" = healthy ]; do \
+		i=$$((i + 1)); [ $$i -lt 60 ] || { echo 'The database did not become ready in time.' >&2; exit 1; }; \
+		sleep 1; \
+	done; \
+	$(DOCKER) run --rm \
+		--network $$name \
+		--env FRESHRSS_INTEGRATION_DB=$(DB) \
+		--env FRESHRSS_INTEGRATION_DB_HOST=$$name-db \
+		--volume $(shell pwd):/var/www/FreshRSS:z \
+		--workdir /var/www/FreshRSS \
+		docker.io/freshrss/freshrss:$(TAG) \
+		php bin/phpunit --testsuite integration
+endif
 
 .PHONY: fix-all
 fix-all: composer-fix npm-fix ## Run all fixes
