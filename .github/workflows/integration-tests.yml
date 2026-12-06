@@ -1,0 +1,104 @@
+name: Integration tests
+
+on:
+  push:
+    branches: [ edge ]
+  pull_request:
+    branches: [ edge ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: integration-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  integration-tests:
+    name: integration tests (${{ matrix.db }})
+    # https://github.com/actions/runner-images
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        db: [ sqlite, pgsql, mysql ]
+
+    services:
+      postgres:
+        image: ${{ matrix.db == 'pgsql' && 'postgres:19-alpine@sha256:8b0ff4cdf221f0c53d7fcda681d3b461be725c492cd881c5ec9c0ad25023f188' || '' }}
+        env:
+          POSTGRES_USER: freshrss
+          POSTGRES_PASSWORD: freshrss
+          POSTGRES_DB: freshrss
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U freshrss"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+      mariadb:
+        image: ${{ matrix.db == 'mysql' && 'mariadb:12.3@sha256:627879448e584e4483ca080e2278c504e222324a745185b4e313a4e9a5ae3bba' || '' }}
+        env:
+          MARIADB_USER: freshrss
+          MARIADB_PASSWORD: freshrss
+          MARIADB_DATABASE: freshrss
+          MARIADB_RANDOM_ROOT_PASSWORD: 1
+        ports:
+          - 127.0.0.1:3306:3306
+        options: >-
+          --health-cmd "healthcheck.sh --connect --innodb_initialized"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 30
+
+    env:
+      FRESHRSS_INTEGRATION_DB: ${{ matrix.db }}
+      FRESHRSS_INTEGRATION_DB_HOST: 127.0.0.1
+
+    steps:
+    - name: Git checkout source code
+      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
+
+    - name: Use Composer cache
+      id: composer-cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: vendor
+        key: ${{ runner.os }}-php-${{ hashFiles('**/composer.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-php-
+
+    - name: Run Composer install
+      run: composer install --prefer-dist --no-progress
+      if: steps.composer-cache.outputs.cache-hit != 'true'
+
+    # Line coverage of the integration tests, alone and with the unit tests, in the summary of the run
+    - name: Install pcov
+      if: matrix.db == 'sqlite'
+      run: |
+        sudo apt-get install --yes --no-install-recommends "php$(php -r 'echo PHP_MAJOR_VERSION, ".", PHP_MINOR_VERSION;')-pcov"
+        mkdir -p "$RUNNER_TEMP/coverage/integration"
+        echo "FRESHRSS_INTEGRATION_COVERAGE=$RUNNER_TEMP/coverage/integration" >> "$GITHUB_ENV"
+
+    - name: Run integration tests
+      run: vendor/bin/phpunit --testsuite integration --no-progress --do-not-fail-on-skipped
+
+    - name: Report code coverage
+      if: matrix.db == 'sqlite'
+      run: |
+        php -d pcov.enabled=1 -d pcov.directory=. -d 'pcov.exclude=~/(vendor|tests|lib/(simplepie|phpmailer|marienfressinaud|phpgt))/~' \
+          vendor/bin/phpunit --testsuite default --no-progress --do-not-fail-on-skipped \
+          --coverage-php "$RUNNER_TEMP/coverage/unit.cov" --coverage-filter app --coverage-filter lib --coverage-filter cli --coverage-filter p
+        {
+          echo '## Line coverage of the integration tests'
+          php tests/integration/coverage-report.php "$FRESHRSS_INTEGRATION_COVERAGE"
+          echo '## Line coverage of the integration and unit tests'
+          php tests/integration/coverage-report.php "$FRESHRSS_INTEGRATION_COVERAGE" "$RUNNER_TEMP/coverage/unit.cov"
+        } >> "$GITHUB_STEP_SUMMARY"
