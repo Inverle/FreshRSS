@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Malformed: the body is not closed -->
+<opml version="2.0">
+	<head>
+		<title>Invalid OPML</title>
+	</head>
+	<body>
+		<outline text="Fixture RSS" xmlUrl="http://fixtures.invalid/feeds/rss.xml"/>

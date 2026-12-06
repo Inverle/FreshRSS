@@ -1,0 +1,2 @@
+http://fixtures.invalid/feeds/rss.xml
+http://fixtures.invalid/feeds/atom.xml

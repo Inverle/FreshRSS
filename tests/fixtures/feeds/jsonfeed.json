@@ -1,0 +1,29 @@
+{
+	"version": "https://jsonfeed.org/version/1.1",
+	"title": "Fixture JSON Feed",
+	"home_page_url": "http://fixtures.invalid/pages/",
+	"feed_url": "http://fixtures.invalid/feeds/jsonfeed.json",
+	"description": "JSON Feed 1.1 of the FreshRSS test fixtures",
+	"authors": [{ "name": "JSON Author" }],
+	"items": [
+		{
+			"id": "json-2",
+			"url": "http://fixtures.invalid/pages/article-2.html",
+			"title": "Second JSON item",
+			"content_text": "Plain text content of the second JSON item.",
+			"date_published": "2024-01-02T10:00:00Z",
+			"tags": ["json", "tests"],
+			"attachments": [
+				{ "url": "http://fixtures.invalid/pages/podcast.mp3", "mime_type": "audio/mpeg", "size_in_bytes": 1234 }
+			]
+		},
+		{
+			"id": "json-1",
+			"url": "http://fixtures.invalid/pages/article-1.html",
+			"title": "First JSON item",
+			"content_html": "<p>HTML content of the <em>first</em> JSON item.</p>",
+			"date_published": "2024-01-01T10:00:00+00:00",
+			"authors": [{ "name": "Erin" }]
+		}
+	]
+}

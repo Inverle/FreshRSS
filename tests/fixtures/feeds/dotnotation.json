@@ -1,0 +1,21 @@
+{
+	"data": {
+		"title": "Fixture JSON+DotNotation",
+		"items": [
+			{
+				"id": "dot-2",
+				"meta": { "title": "Second dot item", "links": ["http://fixtures.invalid/pages/article-2.html"], "author": "Frank" },
+				"content": "<p>Content of the second dot item.</p>",
+				"published": "2024-01-02 10:00:00",
+				"tags": ["dot", "json"]
+			},
+			{
+				"id": "dot-1",
+				"meta": { "title": "First dot item", "links": ["http://fixtures.invalid/pages/article-1.html"], "author": "Frank" },
+				"content": "<p>Content of the first dot item.</p>",
+				"published": "2024-01-01 10:00:00",
+				"tags": ["dot"]
+			}
+		]
+	}
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Items without GUID and without date: the GUID is derived from the link (or the title), the date is the time of the refresh -->
+<rss version="2.0">
+	<channel>
+		<title>No GUID, no date</title>
+		<link>http://fixtures.invalid/pages/</link>
+		<description>Items without guid nor pubDate</description>
+		<item>
+			<title>Item with only a title</title>
+			<description>No link, no GUID, no date.</description>
+		</item>
+		<item>
+			<title>Item with a link</title>
+			<link>http://fixtures.invalid/pages/article-1.html</link>
+			<description>No GUID, no date.</description>
+		</item>
+		<item>
+			<description>Item with neither title nor link.</description>
+		</item>
+	</channel>
+</rss>

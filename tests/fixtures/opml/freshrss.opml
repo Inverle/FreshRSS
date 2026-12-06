@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- FreshRSS-specific attributes: see docs/en/developers/OPML.md -->
+<opml version="2.0" xmlns:frss="https://freshrss.org/opml">
+	<head>
+		<title>FreshRSS OPML extensions</title>
+	</head>
+	<body>
+		<outline text="Scraping">
+			<outline text="Fixture HTML+XPath" type="HTML+XPath"
+				xmlUrl="http://fixtures.invalid/feeds/xpath.html" htmlUrl="http://fixtures.invalid/feeds/xpath.html"
+				frss:xPathItem="//article[contains(@class, 'news-item')]"
+				frss:xPathItemTitle="descendant::h2"
+				frss:xPathItemContent="descendant::p[@class='summary']"
+				frss:xPathItemUri="descendant::a/@href"
+				frss:xPathItemAuthor="descendant::p[@class='author']"
+				frss:xPathItemTimestamp="descendant::time/@datetime"
+				frss:xPathItemThumbnail="descendant::img/@src"
+				frss:xPathItemUid="descendant::a/@href"/>
+			<outline text="Fixture XML+XPath" type="XML+XPath"
+				xmlUrl="http://fixtures.invalid/feeds/xpath.xml"
+				frss:xPathItem="//book"
+				frss:xPathItemTitle="name"
+				frss:xPathItemContent="blurb"
+				frss:xPathItemUri="url"
+				frss:xPathItemTimestamp="@published"
+				frss:xPathItemUid="@id"/>
+			<outline text="Fixture JSON+DotNotation" type="JSON+DotNotation"
+				xmlUrl="http://fixtures.invalid/feeds/dotnotation.json"
+				frss:jsonItem="data.items"
+				frss:jsonItemTitle="meta.title"
+				frss:jsonItemContent="content"
+				frss:jsonItemUri="meta.links[0]"
+				frss:jsonItemAuthor="meta.author"
+				frss:jsonItemTimestamp="published"
+				frss:jsonItemTimeFormat="Y-m-d H:i:s"
+				frss:jsonItemCategories="tags"
+				frss:jsonItemUid="id"/>
+			<outline text="Fixture HTML+XPath+JSON+DotNotation" type="HTML+XPath+JSON+DotNotation"
+				xmlUrl="http://fixtures.invalid/feeds/html-json.html"
+				frss:xPathToJson="//script[@type='application/json']"
+				frss:jsonItem="0.posts"
+				frss:jsonItemTitle="title"
+				frss:jsonItemContent="body"
+				frss:jsonItemUri="url"
+				frss:jsonItemTimestamp="date"
+				frss:jsonItemUid="id"/>
+			<outline text="Fixture JSON Feed" type="JSONFeed" xmlUrl="http://fixtures.invalid/feeds/jsonfeed.json"/>
+		</outline>
+		<outline text="Options">
+			<outline text="Full content" xmlUrl="http://fixtures.invalid/feeds/rss.xml"
+				frss:priority="important"
+				frss:cssFullContent="div.main"
+				frss:cssContentFilter=".ad"
+				frss:filtersActionRead="intitle:Third"
+				frss:unicityCriteria="link"
+				frss:ttl="7200"
+				frss:CURLOPT_USERAGENT="FreshRSS fixtures"
+				frss:CURLOPT_HTTPHEADER="X-Fixtures: 1"/>
+			<outline text="Hidden and muted" xmlUrl="http://fixtures.invalid/feeds/atom.xml" frss:priority="hidden" frss:ttl="-3600"/>
+		</outline>
+	</body>
+</opml>

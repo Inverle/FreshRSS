@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Next version of rss.xml: rss-1 modified, rss-2 gone, article-3 unchanged, rss-4 new -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+	<channel>
+		<title>Fixture RSS</title>
+		<link>http://fixtures.invalid/pages/</link>
+		<description>RSS 2.0 feed of the FreshRSS test fixtures</description>
+		<language>en</language>
+		<atom:link href="http://fixtures.invalid/feeds/rss.xml" rel="self" type="application/rss+xml"/>
+		<item>
+			<title>Fourth RSS item</title>
+			<link>http://fixtures.invalid/pages/article-4.html</link>
+			<guid isPermaLink="false">rss-4</guid>
+			<pubDate>Thu, 04 Jan 2024 10:00:00 +0000</pubDate>
+			<description>A new item.</description>
+		</item>
+		<item>
+			<title>Third RSS item</title>
+			<link>http://fixtures.invalid/pages/article-3.html</link>
+			<guid isPermaLink="true">http://fixtures.invalid/pages/article-3.html</guid>
+			<pubDate>Wed, 03 Jan 2024 10:00:00 +0000</pubDate>
+			<description>Plain text description of the third item.</description>
+		</item>
+		<item>
+			<title>First RSS item (updated)</title>
+			<link>http://fixtures.invalid/pages/article-1.html</link>
+			<guid isPermaLink="false">rss-1</guid>
+			<pubDate>Mon, 01 Jan 2024 10:00:00 +0000</pubDate>
+			<author>alice@fixtures.invalid (Alice)</author>
+			<category>news</category>
+			<description><![CDATA[<p>Updated content of the <em>first</em> item.</p>]]></description>
+		</item>
+	</channel>
+</rss>

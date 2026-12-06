@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- All the edge-case feeds of feeds/, plus feeds returning errors (served by router.php) -->
+<opml version="2.0">
+	<head>
+		<title>Edge cases</title>
+	</head>
+	<body>
+		<outline text="Edge cases">
+			<outline text="Latin-1" xmlUrl="http://fixtures.invalid/feeds/latin1.xml"/>
+			<outline text="Bad encoding" xmlUrl="http://fixtures.invalid/feeds/bad-encoding.xml"/>
+			<outline text="BOM" xmlUrl="http://fixtures.invalid/feeds/bom.xml"/>
+			<outline text="Duplicate GUIDs" xmlUrl="http://fixtures.invalid/feeds/duplicate-guids.xml"/>
+			<outline text="No GUID, no date" xmlUrl="http://fixtures.invalid/feeds/no-guid-no-date.xml"/>
+			<outline text="Dates" xmlUrl="http://fixtures.invalid/feeds/dates.xml"/>
+			<outline text="Relative URLs" xmlUrl="http://fixtures.invalid/feeds/relative-urls.xml"/>
+			<outline text="Enclosures" xmlUrl="http://fixtures.invalid/feeds/enclosures.xml"/>
+			<outline text="RTL" xmlUrl="http://fixtures.invalid/feeds/rtl.xml"/>
+			<outline text="Empty" xmlUrl="http://fixtures.invalid/feeds/empty.xml"/>
+			<outline text="Huge" xmlUrl="http://fixtures.invalid/generated/rss.xml?items=50&amp;size=100000"/>
+		</outline>
+		<outline text="Errors">
+			<outline text="Invalid XML" xmlUrl="http://fixtures.invalid/feeds/invalid.xml"/>
+			<outline text="Not found" xmlUrl="http://fixtures.invalid/feeds/missing.xml"/>
+			<outline text="Server error" xmlUrl="http://fixtures.invalid/feeds/rss.xml?status=500"/>
+			<outline text="Redirected" xmlUrl="http://fixtures.invalid/feeds/moved.xml?redirect=/feeds/rss.xml&amp;status=301"/>
+		</outline>
+	</body>
+</opml>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Podcast-like feed: enclosures, Media RSS (media:content, media:group, media:thumbnail) -->
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+	<channel>
+		<title>Enclosures</title>
+		<link>http://fixtures.invalid/pages/</link>
+		<description>Enclosures and Media RSS</description>
+		<item>
+			<title>Podcast episode</title>
+			<link>http://fixtures.invalid/pages/article-1.html</link>
+			<guid isPermaLink="false">enclosure-1</guid>
+			<pubDate>Mon, 01 Jan 2024 10:00:00 +0000</pubDate>
+			<description>An episode with an audio enclosure.</description>
+			<enclosure url="http://fixtures.invalid/pages/podcast.mp3?a=1&amp;b=2" length="1234" type="audio/mpeg"/>
+		</item>
+		<item>
+			<title>Video with alternatives</title>
+			<link>http://fixtures.invalid/pages/article-2.html</link>
+			<guid isPermaLink="false">enclosure-2</guid>
+			<pubDate>Tue, 02 Jan 2024 10:00:00 +0000</pubDate>
+			<description>A video in two qualities and a thumbnail.</description>
+			<media:group>
+				<media:content url="http://fixtures.invalid/pages/video-low.mp4" type="video/mp4" medium="video" width="640" height="360"/>
+				<media:content url="http://fixtures.invalid/pages/video-high.mp4" type="video/mp4" medium="video" width="1920" height="1080" isDefault="true"/>
+				<media:title>Video title</media:title>
+			</media:group>
+			<media:thumbnail url="http://fixtures.invalid/pages/img/pixel.png" width="1" height="1"/>
+		</item>
+		<item>
+			<title>Image</title>
+			<link>http://fixtures.invalid/pages/article-3.html</link>
+			<guid isPermaLink="false">enclosure-3</guid>
+			<pubDate>Wed, 03 Jan 2024 10:00:00 +0000</pubDate>
+			<media:content url="http://fixtures.invalid/pages/img/pixel.png" type="image/png" medium="image">
+				<media:description>Image description</media:description>
+				<media:credit>Photographer</media:credit>
+			</media:content>
+		</item>
+	</channel>
+</rss>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+	<channel>
+		<title>Fixture RSS</title>
+		<link>http://fixtures.invalid/pages/</link>
+		<description>RSS 2.0 feed of the FreshRSS test fixtures</description>
+		<language>en</language>
+		<atom:link href="http://fixtures.invalid/feeds/rss.xml" rel="self" type="application/rss+xml"/>
+		<item>
+			<title>Third RSS item</title>
+			<link>http://fixtures.invalid/pages/article-3.html</link>
+			<guid isPermaLink="true">http://fixtures.invalid/pages/article-3.html</guid>
+			<pubDate>Wed, 03 Jan 2024 10:00:00 +0000</pubDate>
+			<description>Plain text description of the third item.</description>
+		</item>
+		<item>
+			<title>Second RSS item: Ampersand &amp; &lt;tags&gt;</title>
+			<link>http://fixtures.invalid/pages/article-2.html</link>
+			<guid isPermaLink="false">rss-2</guid>
+			<pubDate>Tue, 02 Jan 2024 12:00:00 +0200</pubDate>
+			<dc:creator>Bob</dc:creator>
+			<category>tech, php</category>
+			<description>Short description of the second item.</description>
+			<content:encoded><![CDATA[<p>Full content of the <strong>second</strong> item, with <a href="http://fixtures.invalid/pages/article-1.html">a link</a>.</p>]]></content:encoded>
+		</item>
+		<item>
+			<title>First RSS item</title>
+			<link>http://fixtures.invalid/pages/article-1.html</link>
+			<guid isPermaLink="false">rss-1</guid>
+			<pubDate>Mon, 01 Jan 2024 10:00:00 +0000</pubDate>
+			<author>alice@fixtures.invalid (Alice)</author>
+			<category>news</category>
+			<description><![CDATA[<p>Content of the <em>first</em> item.</p>]]></description>
+		</item>
+	</channel>
+</rss>

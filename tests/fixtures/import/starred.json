@@ -1,0 +1,47 @@
+{
+	"id": "user/alice/state/org.freshrss/starred",
+	"title": "List of favourite articles",
+	"author": "alice",
+	"items": [
+		{
+			"id": "tag:google.com,2005:reader/item/0005f3e6b2a8c001",
+			"published": 1704103200,
+			"title": "Starred article from an unknown feed",
+			"canonical": [{ "href": "http://fixtures.invalid/pages/article-1.html" }],
+			"alternate": [{ "href": "http://fixtures.invalid/pages/article-1.html", "type": "text/html" }],
+			"categories": [
+				"user/-/state/com.google/reading-list",
+				"user/-/state/com.google/starred",
+				"user/-/state/com.google/read",
+				"user/-/label/Imported label"
+			],
+			"origin": {
+				"streamId": "feed/1",
+				"htmlUrl": "http://fixtures.invalid/pages/",
+				"title": "Imported feed",
+				"feedUrl": "http://fixtures.invalid/feeds/imported.xml"
+			},
+			"content": { "content": "<p>Content of a starred article.</p>" },
+			"author": "Alice",
+			"guid": "imported-1"
+		},
+		{
+			"id": "tag:google.com,2005:reader/item/0005f3e6b2a8c002",
+			"published": 1704189600,
+			"title": "Labelled unread article",
+			"canonical": [{ "href": "http://fixtures.invalid/pages/article-2.html" }],
+			"categories": [
+				"user/-/state/com.google/reading-list",
+				"user/-/label/Imported label"
+			],
+			"origin": {
+				"streamId": "feed/1",
+				"htmlUrl": "http://fixtures.invalid/pages/",
+				"title": "Imported feed",
+				"feedUrl": "http://fixtures.invalid/feeds/imported.xml"
+			},
+			"content": { "content": "<p>Content of a labelled article.</p>" },
+			"guid": "imported-2"
+		}
+	]
+}

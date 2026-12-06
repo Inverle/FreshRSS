@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Declared as UTF-8, but the title of the item contains ISO-8859-1 bytes (invalid UTF-8) -->
+<rss version="2.0">
+	<channel>
+		<title>Bad encoding</title>
+		<link>http://fixtures.invalid/pages/</link>
+		<description>Invalid UTF-8 bytes</description>
+		<item>
+			<title>Café crème</title>
+			<link>http://fixtures.invalid/pages/article-1.html</link>
+			<guid isPermaLink="false">bad-encoding-1</guid>
+			<pubDate>Mon, 01 Jan 2024 10:00:00 +0000</pubDate>
+			<description>Valid text</description>
+		</item>
+	</channel>
+</rss>

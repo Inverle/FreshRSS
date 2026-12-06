@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+	<head>
+		<title>Basic subscriptions</title>
+	</head>
+	<body>
+		<outline text="Fixtures">
+			<outline text="Fixture RSS" type="rss" xmlUrl="http://fixtures.invalid/feeds/rss.xml" htmlUrl="http://fixtures.invalid/pages/"/>
+			<outline text="Fixture Atom" type="rss" xmlUrl="http://fixtures.invalid/feeds/atom.xml" htmlUrl="http://fixtures.invalid/pages/"/>
+		</outline>
+		<outline text="Fixture JSON Feed" type="JSONFeed" xmlUrl="http://fixtures.invalid/feeds/jsonfeed.json" htmlUrl="http://fixtures.invalid/pages/"/>
+	</body>
+</opml>

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- Starts with a UTF-8 byte order mark (BOM) -->
+<rss version="2.0">
+	<channel>
+		<title>Feed with BOM</title>
+		<link>http://fixtures.invalid/pages/</link>
+		<description>UTF-8 with BOM</description>
+		<item>
+			<title>Item after a BOM</title>
+			<link>http://fixtures.invalid/pages/article-1.html</link>
+			<guid isPermaLink="false">bom-1</guid>
+			<pubDate>Mon, 01 Jan 2024 10:00:00 +0000</pubDate>
+			<description>Zażółć gęślą jaźń</description>
+		</item>
+	</channel>
+</rss>

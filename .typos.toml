@@ -60,5 +60,7 @@ extend-exclude = [
 	"node_modules/",
 	"p/scripts/vendor/",
 	"package-lock.json",
+	"tests/fixtures/feeds/bad-encoding.xml",
+	"tests/fixtures/feeds/latin1.xml",
 	"vendor/",
 ]

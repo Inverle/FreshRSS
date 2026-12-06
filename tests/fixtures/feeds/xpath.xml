@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogue>
+	<book id="book-2" published="2024-01-02T10:00:00Z">
+		<name>Second book</name>
+		<url>http://fixtures.invalid/pages/article-2.html</url>
+		<blurb>Blurb of the second book.</blurb>
+	</book>
+	<book id="book-1" published="2024-01-01T10:00:00Z">
+		<name>First book</name>
+		<url>http://fixtures.invalid/pages/article-1.html</url>
+		<blurb>Blurb of the first book.</blurb>
+	</book>
+</catalogue>

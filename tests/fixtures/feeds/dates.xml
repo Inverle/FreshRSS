@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Different date formats, an invalid date, and a date in the future -->
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/">
+	<channel>
+		<title>Dates</title>
+		<link>http://fixtures.invalid/pages/</link>
+		<description>Date formats</description>
+		<item>
+			<title>RFC 822 date with a named time zone</title>
+			<guid isPermaLink="false">date-rfc822</guid>
+			<pubDate>Mon, 01 Jan 2024 10:00:00 GMT</pubDate>
+		</item>
+		<item>
+			<title>RFC 822 date with a numeric time zone</title>
+			<guid isPermaLink="false">date-offset</guid>
+			<pubDate>Mon, 01 Jan 2024 12:00:00 +0200</pubDate>
+		</item>
+		<item>
+			<title>ISO 8601 date in dc:date</title>
+			<guid isPermaLink="false">date-dc</guid>
+			<dc:date>2024-01-01T10:00:00Z</dc:date>
+		</item>
+		<item>
+			<title>Invalid date</title>
+			<guid isPermaLink="false">date-invalid</guid>
+			<pubDate>not a date</pubDate>
+		</item>
+		<item>
+			<title>Date in the future</title>
+			<guid isPermaLink="false">date-future</guid>
+			<pubDate>Fri, 01 Jan 2100 10:00:00 +0000</pubDate>
+		</item>
+	</channel>
+</rss>
