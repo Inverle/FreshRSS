@@ -5,6 +5,8 @@ name: TODO tracker
 # Forks do nothing, unless that variable is set (or an issue is given to a manual run).
 
 on:
+  pull_request: # Fork test only: a draft PR inside Inverle/FreshRSS, updating the test issue #10
+    branches: [ edge ]
   push:
     branches: [ edge ]
     paths:
@@ -39,7 +41,7 @@ concurrency:
 jobs:
   update:
     name: Update the TODO tracking issue
-    if: github.repository == 'FreshRSS/FreshRSS' || vars.TODO_TRACKER_ISSUE != '' || inputs.issue != ''
+    if: github.repository == 'FreshRSS/FreshRSS' || vars.TODO_TRACKER_ISSUE != '' || inputs.issue != '' || (github.event_name == 'pull_request' && github.repository == 'Inverle/FreshRSS')
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -50,14 +52,15 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || '' }} # Fork test only: the commit of the branch, not the temporary merge commit
           fetch-depth: 0 # The commit of the previous list, and the commits that removed the completed items
 
       - name: Update the issue
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          ISSUE: ${{ inputs.issue || vars.TODO_TRACKER_ISSUE || (github.repository == 'FreshRSS/FreshRSS' && '7923' || '') }}
-          DRY_RUN: ${{ inputs.dry-run && '1' || '' }}
+          ISSUE: ${{ github.event_name == 'pull_request' && '10' || inputs.issue || vars.TODO_TRACKER_ISSUE || (github.repository == 'FreshRSS/FreshRSS' && '7923' || '') }}
+          DRY_RUN: ${{ (inputs.dry-run || github.event_name == 'pull_request') && '1' || '' }} # Fork test only: first run is a dry run
         run: |
           # Errors are reported in the job summary, without failing the workflow
           fail() {
