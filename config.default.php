@@ -136,6 +136,10 @@ return [
 		#	0 for no limit (other than these).
 		'max_response_size' => 33554432,	# 32 MiB
 
+		# Max size in bytes of the content of an article, as stored. Longer content is truncated.
+		#	0 for no limit.
+		'max_article_content_size' => 4194304,	# 4 MiB
+
 		# If a user has not used FreshRSS for more than x seconds,
 		#	then its feeds are not refreshed anymore.
 		'max_inactivity' => PHP_INT_MAX,

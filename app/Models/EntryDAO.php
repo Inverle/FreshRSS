@@ -185,6 +185,20 @@ class FreshRSS_EntryDAO extends Minz_ModelPdo {
 		return false;
 	}
 
+	/**
+	 * Truncate the HTML content of an article longer than `limits.max_article_content_size` bytes, keeping it well-formed.
+	 */
+	public static function limitContentSize(string $content, string $link = ''): string {
+		$maxSize = FreshRSS_Context::systemConf()->limits['max_article_content_size'] ?? 0;
+		if ($maxSize <= 0 || strlen($content) <= $maxSize) {
+			return $content;
+		}
+		Minz_Log::notice('Truncating article content of ' . strlen($content) . ' bytes to ' . $maxSize . ' bytes: ' .
+			\SimplePie\Misc::url_remove_credentials($link));
+		// Parsed and serialized again, as cutting the HTML could leave e.g. an attribute open
+		return FreshRSS_SimplePieCustom::sanitizeHTML(mb_strcut($content, 0, $maxSize, 'UTF-8'), maxLength: $maxSize);
+	}
+
 	private PDOStatement|null|false $addEntryPrepared = null;
 
 	/** @param array{id:string,guid:string,title:string,author:string,content:string,link:string,date:int,lastSeen:int,hash:string,
@@ -213,7 +227,7 @@ class FreshRSS_EntryDAO extends Minz_ModelPdo {
 			$valuesTmp['author'] = mb_strcut($valuesTmp['author'], 0, 1024, 'UTF-8');
 			$valuesTmp['author'] = safe_utf8($valuesTmp['author']);
 			$this->addEntryPrepared->bindValue(':author', $valuesTmp['author']);
-			$valuesTmp['content'] = safe_utf8($valuesTmp['content']);
+			$valuesTmp['content'] = safe_utf8(self::limitContentSize($valuesTmp['content'], $valuesTmp['link']));
 			$this->addEntryPrepared->bindValue(':content', $valuesTmp['content']);
 			$valuesTmp['link'] = substr($valuesTmp['link'], 0, 16383);
 			$valuesTmp['link'] = safe_ascii($valuesTmp['link']);
@@ -333,7 +347,7 @@ class FreshRSS_EntryDAO extends Minz_ModelPdo {
 			$valuesTmp['author'] = mb_strcut($valuesTmp['author'], 0, 1024, 'UTF-8');
 			$valuesTmp['author'] = safe_utf8($valuesTmp['author']);
 			$this->updateEntryPrepared->bindValue(':author', $valuesTmp['author']);
-			$valuesTmp['content'] = safe_utf8($valuesTmp['content']);
+			$valuesTmp['content'] = safe_utf8(self::limitContentSize($valuesTmp['content'], $valuesTmp['link']));
 			$this->updateEntryPrepared->bindValue(':content', $valuesTmp['content']);
 			$valuesTmp['link'] = substr($valuesTmp['link'], 0, 16383);
 			$valuesTmp['link'] = safe_ascii($valuesTmp['link']);
