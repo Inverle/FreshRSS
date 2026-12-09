@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 const FAVICONS_DIR = DATA_PATH . '/favicons/';
 const DEFAULT_FAVICON = PUBLIC_PATH . '/themes/icons/default_favicon.ico';
+/** Number of bytes read at the beginning of a Web page to search for its favicon */
+const FAVICON_PAGE_READ_LIMIT = 524288;	// 512 KiB
 
 function isImgMime(string $content): bool {
 	//Based on https://github.com/ArthurHoaro/favicon/blob/3a4f93da9bb24915b21771eb7873a21bde26f5d1/src/Favicon/Favicon.php#L311-L319
@@ -57,7 +59,7 @@ function searchFavicon(string $url): string {
 		return '';
 	}
 	['body' => $html, 'effective_url' => $effective_url, 'fail' => $fail] =
-		FreshRSS_http_Util::httpGet($url, cachePath: CACHE_PATH . '/' . sha1($url) . '.html', type: 'html');
+		FreshRSS_http_Util::httpGet($url, cachePath: CACHE_PATH . '/' . sha1($url) . '.html', type: 'html', readLimit: FAVICON_PAGE_READ_LIMIT);
 	if ($fail || $html === '') {
 		return '';
 	}
