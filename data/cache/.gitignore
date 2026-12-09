@@ -1,6 +1,7 @@
 *.html
 *.ico
 *.json
+*.lock
 *.spc
 *.xml
 !index.html

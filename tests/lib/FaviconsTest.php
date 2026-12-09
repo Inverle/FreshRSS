@@ -42,4 +42,15 @@ final class FaviconsTest extends \PHPUnit\Framework\TestCase {
 	public function test_faviconSearchDeadline(): void {
 		self::assertGreaterThanOrEqual(time() + FAVICON_SEARCH_DURATION, faviconSearchDeadline());
 	}
+
+	public function test_faviconLock_onlyOneSearchAtATime(): void {
+		$dest = FAVICONS_DIR . 'test-' . bin2hex(random_bytes(4)) . '.ico';
+		self::assertTrue(faviconLock($dest, $lock));
+		self::assertNotNull($lock);
+		self::assertFalse(faviconLock($dest, $lock2), 'Already locked');
+		self::assertNull($lock2);
+		self::assertTrue(faviconLock($dest . '2', $lock3), 'Another favicon');
+		fclose($lock);
+		self::assertTrue(faviconLock($dest, $lock4), 'Released when closed');
+	}
 }

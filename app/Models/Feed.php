@@ -478,6 +478,9 @@ class FreshRSS_Feed extends Minz_Model {
 			if ($txt_mtime != false &&
 				($ico_mtime == false || $ico_mtime < $txt_mtime || ($ico_mtime < time() - (14 * 86400)))) {
 				// no ico file or we should download a new one.
+				if (!faviconLock($ico, $lock)) {	// The lock is released when returning
+					return;	// Already being downloaded by another process
+				}
 				$deadline = faviconSearchDeadline();
 				if ($feedIconUrl !== '' && download_favicon_from_image_url($feedIconUrl, $ico, $deadline)) {
 					return;

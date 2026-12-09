@@ -73,6 +73,26 @@ function faviconCurlOptions(int $deadline): ?array {
 	return $timeout > 0 ? [CURLOPT_CONNECTTIMEOUT => $timeout, CURLOPT_TIMEOUT => $timeout] : null;
 }
 
+/**
+ * Lock the search of the favicon stored in `$dest`, so that only one search runs at a time for it.
+ * @param-out resource|null $lock Set to the lock, released when this file handle is closed, e.g. at the end of the request
+ * @return bool false if the favicon is already being searched
+ * @phpstan-impure
+ */
+function faviconLock(string $dest, mixed &$lock = null): bool {
+	$lock = null;
+	$file = @fopen(CACHE_PATH . '/favicon-' . sha1($dest) . '.lock', 'c');
+	if ($file === false) {
+		return true;	// Search without lock, e.g. if the cache is not writable
+	}
+	if (!flock($file, LOCK_EX | LOCK_NB)) {
+		fclose($file);
+		return false;
+	}
+	$lock = $file;
+	return true;
+}
+
 function searchFavicon(string $url, ?int $deadline = null): string {
 	$url = trim($url);
 	$deadline ??= faviconSearchDeadline();
