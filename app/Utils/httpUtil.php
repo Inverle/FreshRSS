@@ -554,13 +554,15 @@ final class FreshRSS_http_Util {
 	 * Maximum size in bytes of a downloaded response body, after decompression, or 0 for no limit:
 	 * `limits.max_response_size`, a smaller `CURLOPT_MAXFILESIZE` or `CURLOPT_MAXFILESIZE_LARGE` of the system `curl_options`,
 	 * and at most a quarter of the PHP memory limit, as a larger body could not be parsed, and would end the process with a fatal error.
+	 * @param string $type {html,ico,json,opml,text,xml} Fetch type: favicons (`ico`) are also limited to `limits.max_favicon_upload_size`
 	 */
-	public static function maxResponseSize(): int {
+	public static function maxResponseSize(string $type = ''): int {
+		$limits = FreshRSS_Context::systemConf()->limits;
 		$curl_options = FreshRSS_Context::systemConf()->curl_options;
 		$memoryLimit = ini_parse_quantity(ini_get('memory_limit') ?: '-1');	// E.g. `128M`, or `-1` for unlimited
 		$maxSize = 0;
-		foreach ([FreshRSS_Context::systemConf()->limits['max_response_size'] ?? 0, $curl_options[CURLOPT_MAXFILESIZE_LARGE] ?? 0,
-			$curl_options[CURLOPT_MAXFILESIZE] ?? 0, intdiv($memoryLimit, 4)] as $size) {
+		foreach ([$limits['max_response_size'] ?? 0, $curl_options[CURLOPT_MAXFILESIZE_LARGE] ?? 0, $curl_options[CURLOPT_MAXFILESIZE] ?? 0,
+			intdiv($memoryLimit, 4), $type === 'ico' ? $limits['max_favicon_upload_size'] ?? 0 : 0] as $size) {
 			if (is_int($size) && $size > 0 && ($maxSize === 0 || $size < $maxSize)) {
 				$maxSize = $size;
 			}
@@ -582,6 +584,8 @@ final class FreshRSS_http_Util {
 	 *   * `-500` `curl_init()` failure, or request refused by a security check.
 	 *
 	 *   `method` is the HTTP method used for the request producing `status` ('GET' or 'POST').
+	 *
+	 *   A response body larger than `maxResponseSize($type)` fails.
 	 */
 	public static function httpGet(string $url, ?string $cachePath = null, string $type = 'html', array $attributes = [], array $curl_options = [],
 		bool $allowInternalHosts = false): array {
@@ -595,7 +599,7 @@ final class FreshRSS_http_Util {
 
 		$limits = FreshRSS_Context::systemConf()->limits;
 		$feed_timeout = empty($attributes['timeout']) || !is_numeric($attributes['timeout']) ? 0 : intval($attributes['timeout']);
-		$maxSize = self::maxResponseSize();
+		$maxSize = self::maxResponseSize($type);
 
 		if ($cachePath !== null) {
 			$cacheMtime = @filemtime($cachePath);

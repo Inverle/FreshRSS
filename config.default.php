@@ -151,7 +151,7 @@ return [
 		#   1 is to not allow user registrations (1 is corresponding to the admin account)
 		'max_registrations' => 1,
 
-		# Max amount of bytes that are allowed for upload of custom favicon
+		# Max size in bytes of a favicon: uploaded as custom favicon, or downloaded
 		'max_favicon_upload_size' => 1048576,	# 1 MiB
 
 		# Limits for regex, useful to limit regex during user searches
