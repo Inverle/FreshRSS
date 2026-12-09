@@ -5,6 +5,10 @@ const FAVICONS_DIR = DATA_PATH . '/favicons/';
 const DEFAULT_FAVICON = PUBLIC_PATH . '/themes/icons/default_favicon.ico';
 /** Number of bytes read at the beginning of a Web page to search for its favicon */
 const FAVICON_PAGE_READ_LIMIT = 524288;	// 512 KiB
+/** Maximum number of `<link rel="icon">` of a Web page tried when searching its favicon */
+const FAVICON_MAX_LINKS = 10;
+/** Duration in seconds after which a favicon search starts no new request */
+const FAVICON_SEARCH_DURATION = 30;
 
 function isImgMime(string $content): bool {
 	//Based on https://github.com/ArthurHoaro/favicon/blob/3a4f93da9bb24915b21771eb7873a21bde26f5d1/src/Favicon/Favicon.php#L311-L319
@@ -53,13 +57,32 @@ function faviconRefererOptions(string $from, string $to): array {
 		(isset($fromParts['port']) ? ':' . $fromParts['port'] : '') . '/'];
 }
 
-function searchFavicon(string $url): string {
+/**
+ * Time after which a favicon search started now must not start new requests.
+ */
+function faviconSearchDeadline(): int {
+	return time() + FAVICON_SEARCH_DURATION;
+}
+
+/**
+ * cURL options for a request of a favicon search: its timeout ends at the deadline of the search, if earlier than the default timeout.
+ * @return array<int,int>|null null if the deadline has passed
+ */
+function faviconCurlOptions(int $deadline): ?array {
+	$timeout = min(FreshRSS_Context::systemConf()->limits['timeout'], $deadline - time());
+	return $timeout > 0 ? [CURLOPT_CONNECTTIMEOUT => $timeout, CURLOPT_TIMEOUT => $timeout] : null;
+}
+
+function searchFavicon(string $url, ?int $deadline = null): string {
 	$url = trim($url);
-	if ($url === '') {
+	$deadline ??= faviconSearchDeadline();
+	$curl_options = faviconCurlOptions($deadline);
+	if ($url === '' || $curl_options === null) {
 		return '';
 	}
 	['body' => $html, 'effective_url' => $effective_url, 'fail' => $fail] =
-		FreshRSS_http_Util::httpGet($url, cachePath: CACHE_PATH . '/' . sha1($url) . '.html', type: 'html', readLimit: FAVICON_PAGE_READ_LIMIT);
+		FreshRSS_http_Util::httpGet($url, cachePath: CACHE_PATH . '/' . sha1($url) . '.html', type: 'html', curl_options: $curl_options,
+			readLimit: FAVICON_PAGE_READ_LIMIT);
 	if ($fail || $html === '') {
 		return '';
 	}
@@ -70,7 +93,12 @@ function searchFavicon(string $url): string {
 	$baseElement = $dom->querySelector('base[href]');
 	$baseUrl = ($baseElement !== null) ? ($baseElement->getAttribute('href') ?? '') : $effective_url;
 
+	$tried = [];
+	$count = 0;
 	foreach ($links as $link) {
+		if (++$count > FAVICON_MAX_LINKS) {
+			break;
+		}
 		if (!$link instanceof Dom\Element) {
 			continue;
 		}
@@ -92,10 +120,15 @@ function searchFavicon(string $url): string {
 			continue;
 		}
 		$iri = FreshRSS_http_Util::checkUrl($iri, fixScheme: false);
-		if (!is_string($iri) || $iri === '') {
+		if (!is_string($iri) || $iri === '' || isset($tried[$iri])) {
 			continue;
 		}
-		$favicon = FreshRSS_http_Util::httpGet($iri, faviconCachePath($iri), 'ico', curl_options: faviconRefererOptions($effective_url, $iri))['body'];
+		$tried[$iri] = true;
+		if (($curl_options = faviconCurlOptions($deadline)) === null) {
+			break;
+		}
+		$favicon = FreshRSS_http_Util::httpGet($iri, faviconCachePath($iri), 'ico',
+			curl_options: faviconRefererOptions($effective_url, $iri) + $curl_options)['body'];
 		if (isImgMime($favicon)) {
 			return $favicon;
 		}
@@ -107,34 +140,37 @@ function searchFavicon(string $url): string {
  * Downloads a favicon directly from a known image URL (e.g. from a feed's <image><url> or icon field).
  * Returns false without any fallback if the URL does not point to a valid image.
  */
-function download_favicon_from_image_url(string $imageUrl, string $dest): bool {
+function download_favicon_from_image_url(string $imageUrl, string $dest, ?int $deadline = null): bool {
 	$imageUrl = FreshRSS_http_Util::checkUrl($imageUrl);
-	if (!is_string($imageUrl) || $imageUrl === '') {
+	$curl_options = faviconCurlOptions($deadline ?? faviconSearchDeadline());
+	if (!is_string($imageUrl) || $imageUrl === '' || $curl_options === null) {
 		return false;
 	}
-	$favicon = FreshRSS_http_Util::httpGet($imageUrl, faviconCachePath($imageUrl), 'ico')['body'];
+	$favicon = FreshRSS_http_Util::httpGet($imageUrl, faviconCachePath($imageUrl), 'ico', curl_options: $curl_options)['body'];
 	if (!isImgMime($favicon)) {
 		return false;
 	}
 	return file_put_contents($dest, $favicon) > 0;
 }
 
-function download_favicon(string $url, string $dest): bool {
+function download_favicon(string $url, string $dest, ?int $deadline = null): bool {
 	$url = FreshRSS_http_Util::checkUrl($url);
 	if (!is_string($url) || $url === '') {
 		return @copy(DEFAULT_FAVICON, $dest);
 	}
-	$favicon = searchFavicon($url);
+	$deadline ??= faviconSearchDeadline();
+	$favicon = searchFavicon($url, $deadline);
 	if ($favicon == '') {
 		$rootUrl = preg_replace('%^(https?://[^/]+).*$%i', '$1/', $url) ?? $url;
 		if ($rootUrl != $url) {
 			$url = $rootUrl;
-			$favicon = searchFavicon($url);
+			$favicon = searchFavicon($url, $deadline);
 		}
 		if ($favicon == '') {
 			$link = FreshRSS_http_Util::checkUrl($rootUrl . 'favicon.ico', fixScheme: false) ?: '';
-			$favicon = $link === '' ? '' : FreshRSS_http_Util::httpGet($link, faviconCachePath($link), 'ico',
-				curl_options: faviconRefererOptions($url, $link))['body'];
+			$curl_options = faviconCurlOptions($deadline);
+			$favicon = $link === '' || $curl_options === null ? '' : FreshRSS_http_Util::httpGet($link, faviconCachePath($link), 'ico',
+				curl_options: faviconRefererOptions($url, $link) + $curl_options)['body'];
 			if (!isImgMime($favicon)) {
 				$favicon = '';
 			}

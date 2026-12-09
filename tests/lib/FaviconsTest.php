@@ -27,4 +27,19 @@ final class FaviconsTest extends \PHPUnit\Framework\TestCase {
 	public function testFaviconRefererOptions(string $from, string $to, ?string $expected): void {
 		self::assertSame($expected === null ? [] : [CURLOPT_REFERER => $expected], faviconRefererOptions($from, $to));
 	}
+
+	public function test_faviconCurlOptions_endsAtTheDeadline(): void {
+		$timeout = FreshRSS_Context::systemConf()->limits['timeout'];
+		self::assertSame([CURLOPT_CONNECTTIMEOUT => $timeout, CURLOPT_TIMEOUT => $timeout], faviconCurlOptions(time() + $timeout + 100));
+		$options = faviconCurlOptions(time() + 5);
+		self::assertIsArray($options);
+		self::assertSame($options[CURLOPT_CONNECTTIMEOUT], $options[CURLOPT_TIMEOUT]);
+		self::assertContains($options[CURLOPT_TIMEOUT], [4, 5], 'Timeout until the deadline, shorter than the default');
+		self::assertNull(faviconCurlOptions(time()), 'No new request once the deadline is reached');
+		self::assertNull(faviconCurlOptions(time() - 10));
+	}
+
+	public function test_faviconSearchDeadline(): void {
+		self::assertGreaterThanOrEqual(time() + FAVICON_SEARCH_DURATION, faviconSearchDeadline());
+	}
 }
