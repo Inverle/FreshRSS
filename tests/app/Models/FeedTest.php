@@ -202,4 +202,73 @@ final class FeedTest extends \PHPUnit\Framework\TestCase {
 		self::assertSame('Día', $item->get_title());
 		self::assertStringContainsString('Día', $item->get_content() ?? '');
 	}
+
+	/** Selectors relative to each item, with an attribute instead of the text, the item itself, and fields matching nothing */
+	public function test_loadHtmlXpath_cssSelectors(): void {
+		Minz_Translate::init('en');
+		$feed = new FreshRSS_Feed('https://example.net/news.html', validate: false);
+		$feed->_kind(FreshRSS_Feed::KIND_HTML_CSS);
+		$feed->_attribute('css_selectors', [
+			'feedTitle' => 'head > title',
+			'item' => 'ul.news > li:not(.ad)',
+			'itemTitle' => 'h2',
+			'itemContent' => 'p',
+			'itemUri' => 'h2 > a',
+			'itemAuthor' => '.author',
+			'itemTimestamp' => 'time::attr(datetime)',
+			'itemThumbnail' => 'img',
+			'itemCategories' => 'a[rel~="tag"]',
+			'itemUid' => '::attr(data-id)',
+		]);
+
+		$cacheFile = $feed->cacheFilename();
+		self::assertNotFalse(file_put_contents($cacheFile, <<<'HTML'
+			<!DOCTYPE html><html><head><title>Some  news</title></head><body><ul class="news">
+				<li data-id="n1"><h2><a href="/1">First
+					title</a></h2><p>One</p><p>Two <a href="/more">more</a></p><img src="/1.png" alt="" />
+					<span class="author">Alice</span> <time datetime="2026-12-01T10:00:00+00:00">1 December</time>
+					<a rel="tag" href="/t/a">A</a> <a rel="tag" href="/t/b">B</a></li>
+				<li class="ad"><h2><a href="/ad">Advertisement</a></h2></li>
+				<li data-id="n2"><h2><a href="https://example.org/2">Second title</a></h2></li>
+			</ul></body></html>
+			HTML));
+		try {
+			$simplePie = $feed->loadHtmlXpath();
+		} finally {
+			unlink($cacheFile);
+		}
+		self::assertNotNull($simplePie);
+		self::assertSame('Some news', $simplePie->get_title());
+		self::assertSame(2, $simplePie->get_item_quantity());
+
+		$item = $simplePie->get_item(0);
+		self::assertNotNull($item);
+		self::assertSame('First title', $item->get_title());
+		self::assertSame('https://example.net/1', $item->get_link());
+		self::assertSame('n1', $item->get_id());
+		self::assertSame('Alice', $item->get_author()?->get_name());
+		self::assertSame('2026-12-01T10:00:00+00:00', $item->get_date(DATE_ATOM));
+		self::assertStringContainsString('<p>One</p>', $item->get_content() ?? '');
+		self::assertStringContainsString('<p>Two <a href="https://example.net/more"', $item->get_content() ?? '');
+		self::assertSame('https://example.net/1.png', $item->get_thumbnail()['url'] ?? '');
+		self::assertSame(['A', 'B'], array_map(static fn(\SimplePie\Category $category) => $category->get_label(), $item->get_categories() ?? []));
+
+		$item = $simplePie->get_item(1);
+		self::assertNotNull($item);
+		self::assertSame('Second title', $item->get_title());
+		self::assertSame('https://example.org/2', $item->get_link());
+		self::assertSame('n2', $item->get_id());
+		self::assertNull($item->get_author());
+		self::assertSame('', $item->get_content() ?? '');
+
+		$feed->_attribute('css_selectors', ['item' => 'li[data-id]', 'itemTitle' => 'h2 >', 'itemContent' => ':scope']);
+		file_put_contents($cacheFile, '<ul><li data-id="1"><h2>T</h2></li></ul>');
+		try {
+			self::assertNull($feed->loadHtmlXpath(), 'An invalid selector must fail');
+			$feed->_attribute('css_selectors', ['item' => 'li[data-id]', 'itemContent' => ':scope']);
+			self::assertStringContainsString('<li data-id="1"><h2>T</h2></li>', $feed->loadHtmlXpath()?->get_item(0)?->get_content() ?? '');
+		} finally {
+			unlink($cacheFile);
+		}
+	}
 }

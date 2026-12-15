@@ -90,6 +90,36 @@ return array(
 		'keep_min' => '保持する記事数の下限',
 		'kind' => array(
 			'_' => 'フィードソースの種類',
+			'html_css' => array(
+				'_' => 'HTML + CSS selectors (Web scraping)',	// TODO
+				'feed_title' => array(
+					'help' => 'Example: <code>title</code>',	// TODO
+				),
+				'help' => '<dfn><a href="https://developer.mozilla.org/docs/Web/CSS/CSS_selectors" target="_blank">CSS selectors</a></dfn> are a simpler alternative to XPath for Web scraping. Append <code>::attr(name)</code> to a selector to take an attribute instead of the text, and use <code>:scope</code> for the item itself.',	// TODO
+				'item' => array(
+					'help' => 'Example: <code>div.news-item</code>',	// TODO
+				),
+				'item_content' => array(
+					'help' => 'Example to take the full item: <code>:scope</code>',	// TODO
+				),
+				'item_thumbnail' => array(
+					'help' => 'The <code>src</code> attribute is taken by default. Example: <code>img</code>',	// TODO
+				),
+				'item_timestamp' => array(
+					'help' => 'Example: <code>time::attr(datetime)</code>. The result will be parsed by <a href="https://www.php.net/strtotime" target="_blank"><code>strtotime()</code></a>',	// TODO
+				),
+				'item_title' => array(
+					'help' => 'Example: <code>h2</code>',	// TODO
+				),
+				'item_uid' => array(
+					'help' => 'Optional. Example with an attribute of the item itself: <code>::attr(data-id)</code>',	// TODO
+				),
+				'item_uri' => array(
+					'help' => 'The <code>href</code> attribute is taken by default. Example: <code>h2 &gt; a</code>',	// TODO
+				),
+				'relative' => 'CSS selector (relative to item) for:',	// TODO
+				'selector' => 'CSS selector for:',	// TODO
+			),
 			'html_json' => array(
 				'_' => 'HTML + XPath + JSONドット記法（HTML内のJSON）',
 				'xpath' => array(

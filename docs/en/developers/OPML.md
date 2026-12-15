@@ -44,6 +44,17 @@ The following attributes are using similar naming conventions than [RSS-Bridge](
 * `frss:xPathItemCategories`: XPath expression for extracting a list of categories (tags) from the item context.
 * `frss:xPathItemUid`: XPath expression for extracting an item’s unique ID from the item context. If left empty, a hash is computed automatically.
 
+### HTML+CSS
+
+* `<outline type="HTML+CSS" ...`: Same than `HTML+XPath` but using [CSS selectors](https://developer.mozilla.org/docs/Web/CSS/Guides/Selectors),
+	with an optional `::attr(name)` suffix to take an attribute instead of the text, see [Web scraping](../users/11_website_scraping.md#get-the-css-selector).
+
+The attributes are the same as the `frss:xPath*` ones, with another prefix:
+`frss:cssItem`, `frss:cssItemTitle`, `frss:cssItemContent`, `frss:cssItemUri`, `frss:cssItemAuthor`, `frss:cssItemTimestamp`, `frss:cssItemTimeFormat`,
+`frss:cssItemThumbnail`, `frss:cssItemCategories`, `frss:cssItemUid`.
+
+* Example: `frss:cssItem="div.news-item"`, `frss:cssItemTitle="h2"`, `frss:cssItemUri="h2 > a"`, `frss:cssItemTimestamp="time::attr(datetime)"`
+
 ### JSON+DotNotation
 
 * `<outline type="JSON+DotNotation" ...`: Similar to `HTML+XPath` but for JSON and using a dot/bracket syntax such as `object.object.array[2].property`.
