@@ -49,6 +49,8 @@ The following features are not supported:
 
 * **Hot Links** aka **hot** as there is nothing in FreshRSS yet that is similar or could be used to simulate it.
 
+Additionally, `favicons` leaves out the favicons larger than the custom favicons that users may upload (`limits.max_favicon_upload_size` in `data/config.php`, 1 MiB by default).
+
 ## Testing and debugging
 
 If this API does not work as expected in your RSS reader, you can test it manually with a tool like [Postman](https://www.getpostman.com/).

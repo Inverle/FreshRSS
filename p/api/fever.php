@@ -384,6 +384,7 @@ final class FeverAPI
 
 		$favicons = [];
 		$salt = FreshRSS_Context::systemConf()->salt;
+		$maxSize = FreshRSS_Context::systemConf()->limits['max_favicon_upload_size'];
 		$myFeeds = $this->feedDAO->listFeeds();
 
 		foreach ($myFeeds as $feed) {
@@ -396,6 +397,11 @@ final class FeverAPI
 			$id = $feed->hashFavicon();
 			$filename = DATA_PATH . '/favicons/' . $id . '.ico';
 			if (!file_exists($filename)) {
+				continue;
+			}
+			// Not larger than the favicons that users may upload
+			$size = filesize($filename);
+			if ($size === false || $size > $maxSize) {
 				continue;
 			}
 
