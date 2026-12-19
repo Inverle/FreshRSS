@@ -162,6 +162,32 @@ final class syntheticDataE2eTest extends \PHPUnit\Framework\TestCase {
 		$max = $unreadCounts['max'] ?? -1;
 		self::assertIsInt($max);
 		self::assertSame(6, $max);
+
+		// Entry IDs do not fit in an integer on 32-bit platforms
+		$ids = [];
+		$continuation = '';
+		for ($page = 1; $page <= 2; $page++) {
+			$stream = json_decode($this->fetch('/api/greader.php/reader/api/0/stream/contents/reading-list?n=3&c=' . $continuation,
+				[CURLOPT_HTTPHEADER => $headers]), true, 16, JSON_THROW_ON_ERROR);
+			self::assertIsArray($stream);
+			self::assertIsArray($stream['items'] ?? null);
+			foreach ($stream['items'] as $item) {
+				self::assertIsArray($item);
+				self::assertIsString($item['id'] ?? null);
+				$ids[] = $item['id'];
+			}
+			$continuation = $stream['continuation'] ?? '';
+			self::assertIsString($continuation);
+		}
+		self::assertCount(6, array_unique($ids), 'The second page continues the first one');
+
+		// The IDs given in hexadecimal are converted back to decimal
+		$this->fetch('/api/greader.php/reader/api/0/edit-tag', [
+			CURLOPT_HTTPHEADER => $headers,
+			CURLOPT_POST => true,
+			CURLOPT_POSTFIELDS => http_build_query(['i' => $ids[5], 'a' => 'user/-/state/com.google/starred']),
+		]);
+		self::assertSame(1, FreshRSS_Factory::createEntryDao()->countUnreadReadFavorites()['all']);
 	}
 
 	/** Starts a loopback test server serving the real `/api/greader.php`, `/api/misc.php`, and `/api/query.php` endpoints. */

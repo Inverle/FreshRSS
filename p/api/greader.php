@@ -761,7 +761,7 @@ final class GReaderAPI {
 
 		$time = time();
 		$nbItems = 0;
-		$lastEntryId = 0;
+		$lastEntryId = '0';
 
 		// Note: This section must be streamed to avoid memory issues with large responses
 		echo <<<TXT
@@ -778,7 +778,7 @@ final class GReaderAPI {
 			if ($nbItems > 0) {
 				echo ",\n";
 			}
-			$lastEntryId = is_numeric($item['frss:id'] ?? null) ? (int)$item['frss:id'] : 0;
+			$lastEntryId = is_string($item['frss:id'] ?? null) ? $item['frss:id'] : '0';
 			unset($item['frss:id']);
 			echo json_encode($item, JSON_OPTIONS);
 			$nbItems++;
@@ -787,7 +787,7 @@ final class GReaderAPI {
 
 				]
 			TXT;
-		if ($nbItems >= $count && $lastEntryId > 0) {
+		if ($nbItems >= $count && $lastEntryId !== '0') {
 			echo <<<TXT
 				,
 					"continuation": "$lastEntryId"
