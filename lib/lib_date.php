@@ -44,6 +44,13 @@ function example(string $dateInterval): void {
 }
 */
 
+/**
+ * Timestamp of a date, limited to the range of integers: from 1901 to 2038 on 32-bit platforms.
+ */
+function _dateTimestamp(DateTime|false $date): int|false {
+	return $date === false ? false : (int)$date->format('U');	// getTimestamp() has an error when out of range
+}
+
 function _dateFloor(string $isoDate): string {
 	$x = explode('T', $isoDate, 2);
 	$t = isset($x[1]) ? $x[1] : '';
@@ -69,7 +76,7 @@ function _dateCeiling(string $isoDate): string {
 		case 4:
 			return $x[0] . '1231T' . $t;
 		case 6:
-			$d = @strtotime($x[0] . '01');
+			$d = _dateTimestamp(@date_create($x[0] . '01'));
 			if ($d != false) {
 				return $x[0] . date('t', $d) . 'T' . $t;
 			}
@@ -125,43 +132,31 @@ function parseDateInterval(string $dateInterval): array {
 	$x = explode('/', $dateInterval, 2);
 	$d1 = _noDelimit($x[0]);
 	$d2 = _dateRelative($d1, count($x) > 1 ? $x[1] : null);
+	$dt1 = false;	// Dates not limited, so that periods are calculated correctly
+	$dt2 = false;
+	$timezone = new DateTimeZone(date_default_timezone_get());
+	$utc = new DateTimeZone('UTC');	// To add or remove a second correctly when the clocks change
 	if ($d1 !== null && $d1[0] !== 'P') {
-		$min = @strtotime(_dateFloor($d1));
+		$dt1 = @date_create(_dateFloor($d1));
+		$min = _dateTimestamp($dt1);
 	}
 	if ($d2 !== null) {
 		if ($d2[0] === 'P') {
 			try {
 				$di2 = new DateInterval($d2);
-				$dt1 = @date_create();	//new DateTime() would create an Exception if the default time zone is not defined
-				if ($dt1 === false) {
-					$max = false;
-				} else {
-					if ($min !== null && $min !== false) {
-						$dt1->setTimestamp($min);
-					}
-					$max = $dt1->add($di2)->getTimestamp() - 1;
-				}
+				$dt2 = ($dt1 ?: new DateTime())->setTimezone($timezone)->add($di2)->setTimezone($utc)->modify('-1 second');
 			} catch (Exception $e) {
-				$max = false;
+				$dt2 = false;
 			}
-		} elseif ($d1 === null || $d1[0] !== 'P') {
-			$max = @strtotime(_dateCeiling($d2));
 		} else {
-			$max = @strtotime($d2);
+			$dt2 = @date_create($d1 === null || $d1[0] !== 'P' ? _dateCeiling($d2) : $d2);
 		}
+		$max = _dateTimestamp($dt2);
 	}
 	if ($d1 !== null && $d1[0] === 'P') {
 		try {
 			$di1 = new DateInterval($d1);
-			$dt2 = @date_create();
-			if ($dt2 === false) {
-				$min = false;
-			} else {
-				if ($max !== null && $max !== false) {
-					$dt2->setTimestamp($max);
-				}
-				$min = $dt2->sub($di1)->getTimestamp() + 1;
-			}
+			$min = _dateTimestamp(($dt2 ?: new DateTime())->setTimezone($timezone)->sub($di1)->setTimezone($utc)->modify('+1 second'));
 		} catch (Exception $e) {
 			$min = false;
 		}

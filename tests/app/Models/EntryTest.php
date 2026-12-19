@@ -334,6 +334,12 @@ final class EntryTest extends \PHPUnit\Framework\TestCase {
 		return [
 			['!pubdate:2026-01-01/2026-01-10', false],
 			['!pubdate:2026-01-10/2026-01-20', true],
+			['pubdate:2040/', false],
+			['!pubdate:2040/', true],
+			['pubdate:/2040', true],
+			['pubdate:/1890', false],
+			['pubdate:P200Y', true],
+			['!pubdate:P200Y', false],
 			['intitle:hello OR (intitle:foo) intitle:bar', true],
 			['search:Unknown', false],
 			['!search:Unknown', true],

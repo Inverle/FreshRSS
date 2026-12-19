@@ -86,6 +86,21 @@ class LibDateTest extends \PHPUnit\Framework\TestCase {
 			['P1M/2014-02-28', strtotime('2014-01-28 00:00:01'), strtotime('2014-02-28 00:00:00')],
 			['P3D/2014-01-10T23:59:59', strtotime('2014-01-08 00:00:00'), strtotime('2014-01-10 23:59:59')],
 			['PT12H/2014-06-01T12:00', strtotime('2014-06-01 00:00:01'), strtotime('2014-06-01 12:00:00')],
+
+			// Dates limited to 1901–2038 on 32-bit platforms
+			['2040-02/', PHP_INT_SIZE < 8 ? PHP_INT_MAX : strtotime('2040-02-01 00:00:00'), null],
+			['/2040-02', null, PHP_INT_SIZE < 8 ? PHP_INT_MAX : strtotime('2040-02-29 23:59:59')],
+			['1890/2014', PHP_INT_SIZE < 8 ? PHP_INT_MIN : strtotime('1890-01-01 00:00:00'), strtotime('2014-12-31 23:59:59')],
+			['/1890', null, PHP_INT_SIZE < 8 ? PHP_INT_MIN : strtotime('1890-12-31 23:59:59')],
+			['2014-01-01/P30Y', strtotime('2014-01-01 00:00:00'), PHP_INT_SIZE < 8 ? PHP_INT_MAX : strtotime('2043-12-31 23:59:59')],
+			['1890-01-01/P20Y', PHP_INT_SIZE < 8 ? PHP_INT_MIN : strtotime('1890-01-01 00:00:00'), strtotime('1909-12-31 23:59:59')],
+			['P200Y/2014-01-01', PHP_INT_SIZE < 8 ? PHP_INT_MIN : strtotime('1814-01-01 00:00:01'), strtotime('2014-01-01 00:00:00')],
+			['P20Y/2045-01-01', strtotime('2025-01-01 00:00:01'), PHP_INT_SIZE < 8 ? PHP_INT_MAX : strtotime('2045-01-01 00:00:00')],
+
+			// Invalid dates
+			['2040-99/', false, null],
+			['/foo', null, false],
+			['2014-01-01/P1X', strtotime('2014-01-01 00:00:00'), false],
 		];
 	}
 }
