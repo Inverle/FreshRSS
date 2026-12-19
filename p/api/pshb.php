@@ -74,7 +74,7 @@ if (empty($users)) {
 if (!empty($_REQUEST['hub_mode']) && $_REQUEST['hub_mode'] === 'subscribe') {
 	$leaseSeconds = empty($_REQUEST['hub_lease_seconds']) || !is_numeric($_REQUEST['hub_lease_seconds']) ? 0 : (int)$_REQUEST['hub_lease_seconds'];
 	if ($leaseSeconds > 60) {
-		$hubJson['lease_end'] = time() + $leaseSeconds;
+		$hubJson['lease_end'] = min(time() + $leaseSeconds, PHP_INT_MAX);	// 2038 on 32-bit platforms
 	} else {
 		unset($hubJson['lease_end']);
 	}
