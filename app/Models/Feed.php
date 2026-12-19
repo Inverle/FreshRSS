@@ -49,6 +49,9 @@ class FreshRSS_Feed extends Minz_Model {
 	public const ARCHIVING_RETENTION_COUNT_LIMIT = 10000;
 	public const ARCHIVING_RETENTION_PERIOD = 'P3M';
 
+	/** On 32-bit platforms, large numbers such as IDs would be rounded to a float */
+	private const JSON_DECODE_FLAGS = PHP_INT_SIZE < 8 ? JSON_BIGINT_AS_STRING : 0;
+
 	private int $id = 0;
 	private string $url = '';
 	private int $kind = 0;
@@ -1047,7 +1050,7 @@ class FreshRSS_Feed extends Minz_Model {
 			$result = [];
 			foreach ($jsonFragments as $node) {
 				/** @var \DOMNode $node */
-				$json = json_decode($node->textContent, true);
+				$json = json_decode($node->textContent, true, flags: self::JSON_DECODE_FLAGS);
 				if (json_last_error() === JSON_ERROR_NONE && is_array($json)) {
 					$result[] = $json;
 				}
@@ -1080,7 +1083,7 @@ class FreshRSS_Feed extends Minz_Model {
 		}
 
 		//check if the content is actual JSON
-		$jf = json_decode($content, true);
+		$jf = json_decode($content, true, flags: self::JSON_DECODE_FLAGS);
 		if (json_last_error() !== JSON_ERROR_NONE || !is_array($jf)) {
 			return null;
 		}

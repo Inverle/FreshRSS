@@ -17,6 +17,21 @@ final class FeedTest extends \PHPUnit\Framework\TestCase {
 		FreshRSS_Context::systemConf()->_attribute('simplepie_syslog_enabled', false);
 	}
 
+	public function test_loadJson_keepsLargeNumericIds(): void {
+		Minz_Translate::init('en');
+		$feed = new FreshRSS_Feed('https://example.net/feed.json', validate: false);
+		$feed->_kind(FreshRSS_Feed::KIND_JSONFEED);
+		$cacheFile = $feed->cacheFilename();
+		self::assertNotFalse(file_put_contents($cacheFile,
+			'{"items":[{"id":113677788990011223,"url":"https://example.net/1","title":"Title"}]}'));
+		try {
+			$simplePie = $feed->loadJson();
+		} finally {
+			unlink($cacheFile);
+		}
+		self::assertSame('113677788990011223', $simplePie?->get_item(0)?->get_id());
+	}
+
 	#[DataProvider('provideStoredAndRequestedUrls')]
 	public function test_load_obeysRetryAfter(string $storedUrl, string $requestedUrl, string $systemProxy = ''): void {
 		if ($systemProxy !== '') {
