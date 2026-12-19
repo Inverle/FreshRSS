@@ -1,7 +1,20 @@
 <?php
 declare(strict_types=1);
 
+use PHPUnit\Framework\Attributes\PreserveGlobalState;
+use PHPUnit\Framework\Attributes\RunInSeparateProcess;
+
 final class FormAuthTest extends \PHPUnit\Framework\TestCase {
+	#[RunInSeparateProcess]
+	#[PreserveGlobalState(false)]
+	public function testMakeCookieWithADurationEndingAfter2038(): void {
+		FreshRSS_Context::initSystem();
+		FreshRSS_Context::systemConf()->limits = ['cookie_duration' => 999999999] + FreshRSS_Context::systemConf()->limits;
+		$token = FreshRSS_FormAuth::makeCookie('test', 'hash');
+		self::assertIsString($token);
+		self::assertTrue(unlink(DATA_PATH . '/tokens/' . $token . '.txt'));
+	}
+
 	public function testGetAutofilledField(): void {
 		Minz_ExtensionManager::addHook(Minz_HookType::AutofillField, static fn(string $field): ?string => match ($field) {
 			'test_email' => 'a&b"c@example.net',

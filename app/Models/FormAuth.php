@@ -119,7 +119,7 @@ class FreshRSS_FormAuth {
 		if (touch($token_file)) {
 			$limits = FreshRSS_Context::systemConf()->limits;
 			$cookie_duration = empty($limits['cookie_duration']) ? FreshRSS_Auth::DEFAULT_COOKIE_DURATION : $limits['cookie_duration'];
-			$expire = time() + $cookie_duration;
+			$expire = min(time() + $cookie_duration, PHP_INT_MAX);	// 2038 on 32-bit platforms
 			Minz_Session::setLongTermCookie('FreshRSS_login', $token, $expire);
 			return $token;
 		}
