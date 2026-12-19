@@ -1222,7 +1222,7 @@ final class GReaderAPI {
 					$exclude_target = is_string($_GET['xt'] ?? null) ? $_GET['xt'] : '';
 					$filter_target = is_string($_GET['it'] ?? null) ? $_GET['it'] : '';
 					//n=[integer] : The maximum number of results to return.
-					$count = is_numeric($_GET['n'] ?? null) ? (int)$_GET['n'] : 20;
+					$count = is_numeric($_GET['n'] ?? null) ? min((int)$_GET['n'], PHP_INT_MAX - 1) : 20;	// One more is needed with a continuation
 					//r=[d|n|o] : Sort order of item results. d or n gives items in descending date order, o in ascending order.
 					$order = is_string($_GET['r'] ?? null) ? $_GET['r'] : 'd';
 					/**

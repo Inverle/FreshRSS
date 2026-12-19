@@ -180,6 +180,8 @@ final class syntheticDataE2eTest extends \PHPUnit\Framework\TestCase {
 			self::assertIsString($continuation);
 		}
 		self::assertCount(6, array_unique($ids), 'The second page continues the first one');
+		self::assertNotSame('', $this->fetch('/api/greader.php/reader/api/0/stream/contents/reading-list?n=' . PHP_INT_MAX . '&c=' . $continuation,
+			[CURLOPT_HTTPHEADER => $headers]));
 
 		// The IDs given in hexadecimal are converted back to decimal
 		$this->fetch('/api/greader.php/reader/api/0/edit-tag', [
