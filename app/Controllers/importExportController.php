@@ -371,7 +371,7 @@ class FreshRSS_importExport_Controller extends FreshRSS_ActionController {
 					}
 				}
 				$item = array_filter($item, static fn($v) => trim($v) !== '');
-				$item['updated'] = isset($item['updated']) ? strtotime($item['updated']) : '';
+				$item['updated'] = isset($item['updated']) ? @strtotime($item['updated']) : '';
 				$item['published'] = $item['updated'];
 				$item['content'] = ['content' => $item['content'] ?? ''];
 				$item['categories'] = isset($item['tag_cache']) ? [$item['tag_cache']] : [];
@@ -600,7 +600,7 @@ class FreshRSS_importExport_Controller extends FreshRSS_ActionController {
 				$published = '0';
 			}
 			if (!ctype_digit($published)) {
-				$published = (string)(strtotime($published) ?: 0);
+				$published = (string)(@strtotime($published) ?: 0);
 			}
 			if (strlen($published) > 10) {	// Milliseconds, e.g. Feedly
 				$published = substr($published, 0, -3);

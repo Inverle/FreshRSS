@@ -100,7 +100,7 @@ class FreshRSS_Entry extends Minz_Model {
 			$entry->_id($dao['id']);
 		}
 		if (!empty($dao['timestamp'])) {
-			$entry->_date(strtotime($dao['timestamp']) ?: 0);
+			$entry->_date(@strtotime($dao['timestamp']) ?: 0);
 		}
 		if (empty($dao['lastSeen'])) {
 			$entry->_lastSeen($entry->id() == '0' ?
