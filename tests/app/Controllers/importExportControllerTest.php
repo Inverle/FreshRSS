@@ -25,16 +25,19 @@ final class importExportControllerTest extends \PHPUnit\Framework\TestCase {
 		FreshRSS_Context::initUser($user);
 		$path = tempnam(sys_get_temp_dir(), 'freshrss_test_');
 		self::assertIsString($path);
-		file_put_contents($path, json_encode(['items' => [[
+		$json = json_encode(['items' => [[
 			'id' => 'article-1',
 			'origin' => ['feedUrl' => 'https://example.net/feed.xml'],
 			'alternate' => [['href' => 'https://example.net/article-1']],
 			'content' => ['content' => 'Content'],
+			'published' => '@published@',
 			'enclosure' => [
 				['href' => 'https://example.net/1.png"><img src="https://example.net/extra.png', 'type' => 'image/png'],
 				['href' => 'https://example.net/2.mp3?a=1&copy;b=2', 'type' => 'audio/mpeg; codecs="mp3"'],
 			],
-		]]]));
+		]]]);
+		self::assertIsString($json);
+		file_put_contents($path, str_replace('"@published@"', '1700000000123', $json));	// Milliseconds, e.g. Feedly
 
 		try {
 			self::assertTrue((new FreshRSS_importExport_Controller())->importFile('articles.json', $path, $user));
@@ -45,6 +48,7 @@ final class importExportControllerTest extends \PHPUnit\Framework\TestCase {
 		$rows = iterator_to_array(FreshRSS_Factory::createEntryDao($user)->selectAll());
 		self::assertCount(1, $rows);
 		$entry = FreshRSS_Entry::fromArray($rows[0]);
+		self::assertSame(1700000000, $entry->date(raw: true));
 		$doc = Dom\HTMLDocument::createFromString($entry->content(), LIBXML_NOERROR | Dom\HTML_NO_DEFAULT_NS);
 		self::assertSame(1, $doc->querySelectorAll('img')->length);
 		self::assertSame('https://example.net/1.png"><img src="https://example.net/extra.png', $doc->querySelector('img')?->getAttribute('src'));

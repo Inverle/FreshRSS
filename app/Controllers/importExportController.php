@@ -414,7 +414,7 @@ class FreshRSS_importExport_Controller extends FreshRSS_ActionController {
 	 * @throws Minz_PDOConnectionException
 	 */
 	private function importJson(string $article_file, bool $starred = false): bool {
-		$article_object = json_decode($article_file, true);
+		$article_object = json_decode($article_file, true, flags: JSON_BIGINT_AS_STRING);	// For dates in milliseconds on 32-bit platforms
 		if (!is_array($article_object)) {
 			if (FreshRSS_Context::$isCli) {
 				fwrite(STDERR, 'FreshRSS error trying to import a non-JSON file' . "\n");
