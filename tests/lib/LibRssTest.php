@@ -102,4 +102,9 @@ final class LibRssTest extends \PHPUnit\Framework\TestCase {
 		self::assertSame('a’b＂c＾d？e＼f／g，h；i', escapeToUnicodeAlternative('a\'b"c^d?e\\f/g,h;i', true));
 		self::assertSame('＆＜＞’＂＾？＼／，；', escapeToUnicodeAlternative('&<>\'"^?\\/,;', true));
 	}
+
+	public function test_formatBytes_acceptsMoreThan2GiBOn32BitPlatforms(): void {
+		self::assertSame('5.00 GiB', format_bytes(5 * 1024 ** 3));
+		self::assertSame('0.00 B', format_bytes(0));
+	}
 }

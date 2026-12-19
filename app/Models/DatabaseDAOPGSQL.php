@@ -67,7 +67,7 @@ class FreshRSS_DatabaseDAOPGSQL extends FreshRSS_DatabaseDAOSQLite {
 	}
 
 	#[\Override]
-	public function size(bool $all = false): int {
+	public function size(bool $all = false): int|float {
 		if ($all) {
 			$db = FreshRSS_Context::systemConf()->db;
 			$res = $this->fetchColumn('SELECT pg_database_size(:base)', 0, [':base' => $db['base']]);
@@ -83,7 +83,7 @@ class FreshRSS_DatabaseDAOPGSQL extends FreshRSS_DatabaseDAOSQLite {
 				SQL;
 			$res = $this->fetchColumn($sql, 0);
 		}
-		return (int)($res[0] ?? -1);
+		return is_numeric($res[0] ?? null) ? 0 + $res[0] : -1;
 	}
 
 	#[\Override]

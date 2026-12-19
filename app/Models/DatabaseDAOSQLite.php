@@ -65,14 +65,14 @@ class FreshRSS_DatabaseDAOSQLite extends FreshRSS_DatabaseDAO {
 	}
 
 	#[\Override]
-	public function size(bool $all = false): int {
+	public function size(bool $all = false): int|float {
 		$sum = 0;
 		if ($all) {
 			foreach (glob(DATA_PATH . '/users/*/db.sqlite') ?: [] as $filename) {
-				$sum += (@filesize($filename) ?: 0);
+				$sum += file_size($filename);
 			}
 		} else {
-			$sum = (@filesize(DATA_PATH . '/users/' . $this->current_user . '/db.sqlite') ?: 0);
+			$sum = file_size(DATA_PATH . '/users/' . $this->current_user . '/db.sqlite');
 		}
 		return $sum;
 	}

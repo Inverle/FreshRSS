@@ -906,7 +906,7 @@ class FreshRSS_importExport_Controller extends FreshRSS_ActionController {
 		foreach ($files as $file) {
 			$archive = [
 				'name' => basename($file),
-				'size' => @filesize($file),
+				'size' => file_size($file),
 				'mtime' => @filemtime($file),
 			];
 			if ($archive['size'] != false && $archive['mtime'] != false && preg_match(self::REGEX_SQLITE_FILENAME, $archive['name'])) {

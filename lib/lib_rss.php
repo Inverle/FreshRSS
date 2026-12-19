@@ -241,7 +241,12 @@ function format_number(int|float $n, int $precision = 0): string {
 	);
 }
 
-function format_bytes(int $bytes, int $precision = 2, string $system = 'IEC'): string {
+/** Size in bytes, also from 2 GiB to 4 GiB on 32-bit platforms, where `filesize()` is negative */
+function file_size(string $filename): int|float {
+	return 0 + sprintf('%u', @filesize($filename) ?: 0);
+}
+
+function format_bytes(int|float $bytes, int $precision = 2, string $system = 'IEC'): string {
 	if ($system === 'IEC') {
 		$base = 1024;
 		$units = ['B', 'KiB', 'MiB', 'GiB', 'TiB'];
@@ -251,8 +256,8 @@ function format_bytes(int $bytes, int $precision = 2, string $system = 'IEC'): s
 	} else {
 		return format_number($bytes, $precision);
 	}
-	$bytes = max(intval($bytes), 0);
-	$pow = $bytes === 0 ? 0 : (int)floor(log($bytes) / log($base));
+	$bytes = max($bytes, 0);
+	$pow = $bytes < 1 ? 0 : (int)floor(log($bytes) / log($base));
 	$pow = min(max(0, $pow), count($units) - 1);
 	$bytes /= pow($base, $pow);
 	return format_number($bytes, $precision) . ' ' . $units[$pow];

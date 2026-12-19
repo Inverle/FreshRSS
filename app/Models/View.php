@@ -51,13 +51,13 @@ class FreshRSS_View extends Minz_View {
 	public bool $signalError = false;
 
 	// Manage users
-	/** @var array{feed_count:?int,article_count:?int,database_size:?int,language:string,mail_login:string,enabled:bool,is_admin:bool,last_user_activity:string,is_default:bool} */
+	/** @var array{feed_count:?int,article_count:?int,database_size:int|float|null,language:string,mail_login:string,enabled:bool,is_admin:bool,last_user_activity:string,is_default:bool} */
 	public array $details = ['feed_count' => null, 'article_count' => null, 'database_size' => null, 'language' => '', 'mail_login' => '',
 		'enabled' => false, 'is_admin' => false, 'last_user_activity' => '', 'is_default' => false];
 	public bool $disable_aside = false;
 	public bool $show_email_field = false;
 	public string $username = '';
-	/** @var array<array{language:string,enabled:bool,is_admin:bool,enabled:bool,article_count:?int,database_size:?int,last_user_activity:string,mail_login:string,feed_count:?int,is_default:bool}> */
+	/** @var array<array{language:string,enabled:bool,is_admin:bool,enabled:bool,article_count:?int,database_size:int|float|null,last_user_activity:string,mail_login:string,feed_count:?int,is_default:bool}> */
 	public array $users = [];
 
 	// Updates
@@ -73,8 +73,8 @@ class FreshRSS_View extends Minz_View {
 
 	// Archiving
 	public int $nb_total = 0;
-	public int $size_total = 0;
-	public int $size_user = 0;
+	public int|float $size_total = 0;
+	public int|float $size_user = 0;
 
 	// Display
 	/** @var array<string,array{id:string,name:string,author:string,description:string,version:float|string,files:array<string>,theme-color?:string|array{dark?:string,light?:string,default?:string}}> */
@@ -99,7 +99,7 @@ class FreshRSS_View extends Minz_View {
 	public string $list_title = '';
 	public int $queryId = 0;
 	public string $type = '';
-	/** @var null|array<array{name:string,size:int,mtime:int}> */
+	/** @var null|array<array{name:string,size:int|float,mtime:int}> */
 	public ?array $sqliteArchives = null;
 	public string $sqlitePath = '';
 	public string $sqliteName = '';

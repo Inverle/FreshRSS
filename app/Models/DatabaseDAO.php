@@ -269,7 +269,7 @@ class FreshRSS_DatabaseDAO extends Minz_ModelPdo {
 		return false;
 	}
 
-	public function size(bool $all = false): int {
+	public function size(bool $all = false): int|float {
 		$db = FreshRSS_Context::systemConf()->db;
 
 		// MariaDB does not refresh size information automatically
@@ -294,7 +294,7 @@ class FreshRSS_DatabaseDAO extends Minz_ModelPdo {
 			$values[':table_name'] = addcslashes($this->pdo->prefix(), '\\%_') . '%';
 		}
 		$res = $this->fetchColumn($sql, 0, $values);
-		return isset($res[0]) ? (int)($res[0]) : -1;
+		return is_numeric($res[0] ?? null) ? 0 + $res[0] : -1;
 	}
 
 	public function optimize(): bool {

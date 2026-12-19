@@ -845,7 +845,7 @@ class FreshRSS_user_Controller extends FreshRSS_ActionController {
 		FreshRSS_View::prependTitle($username . ' · ' . _t('gen.menu.user_management') . ' · ');
 	}
 
-	/** @return array{feed_count:?int,article_count:?int,database_size:?int,language:string,mail_login:string,enabled:bool,is_admin:bool,last_user_activity:string,is_default:bool} */
+	/** @return array{feed_count:?int,article_count:?int,database_size:int|float|null,language:string,mail_login:string,enabled:bool,is_admin:bool,last_user_activity:string,is_default:bool} */
 	private function retrieveUserDetails(string $username, bool $fast = false): array {
 		$feedDAO = $fast ? null : FreshRSS_Factory::createFeedDao($username);
 		$entryDAO = $fast ? null : FreshRSS_Factory::createEntryDao($username);
