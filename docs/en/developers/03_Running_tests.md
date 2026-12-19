@@ -31,6 +31,13 @@ docker run --rm -e FRESHRSS_ENV=development -e TZ=UTC -v $(pwd):/var/www/FreshRS
 docker run --rm -e FRESHRSS_ENV=development -e TZ=UTC -v $(pwd):/var/www/FreshRSS freshrss/freshrss:newest bin/composer test
 ```
 
+Or to run the PHPUnit tests with a 32-bit version of PHP:
+
+```sh
+docker build --pull --platform linux/386 --tag freshrss/freshrss:32-bit -f Docker/Dockerfile-Alpine .
+docker run --rm -v $(pwd):/var/www/FreshRSS freshrss/freshrss:32-bit vendor/bin/phpunit
+```
+
 ## GitHub Actions for Continuous Integration
 
 Tests are automatically run when you open a pull request on GitHub.

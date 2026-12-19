@@ -24,6 +24,13 @@ you can run the command directly with:
 NO_DOCKER=true make test
 ```
 
+Pour lancer les tests PHPUnit avec une version 32 bits de PHP :
+
+```sh
+docker build --pull --platform linux/386 --tag freshrss/freshrss:32-bit -f Docker/Dockerfile-Alpine .
+docker run --rm -v $(pwd):/var/www/FreshRSS freshrss/freshrss:32-bit vendor/bin/phpunit
+```
+
 ## Intégration continue avec GitHub Actions
 
 Les tests sont lancés automatiquement dès que vous ouvrez une « pull request » sur GitHub.
