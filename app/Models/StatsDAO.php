@@ -282,9 +282,9 @@ class FreshRSS_StatsDAO extends Minz_ModelPdo {
 			GROUP BY label
 			ORDER BY data DESC
 			SQL;
-		/** @var list<array{'label':string,'data':int}>|null $res */
-		$res = $this->fetchAssoc($sql);
-		return $res == null ? [] : $res;
+		/** @var list<array{'label':string,'data':int|numeric-string}> $res */
+		$res = $this->fetchAssoc($sql) ?? [];
+		return array_map(static fn(array $row): array => ['data' => (int)$row['data']] + $row, $res);
 	}
 
 	/**
@@ -300,9 +300,9 @@ class FreshRSS_StatsDAO extends Minz_ModelPdo {
 			GROUP BY label
 			ORDER BY data DESC
 			SQL;
-		$res = $this->fetchAssoc($sql);
-		/** @var list<array{'label':string,'data':int}>|null $res */
-		return $res == null ? [] : $res;
+		/** @var list<array{'label':string,'data':int|numeric-string}> $res */
+		$res = $this->fetchAssoc($sql) ?? [];
+		return array_map(static fn(array $row): array => ['data' => (int)$row['data']] + $row, $res);
 	}
 
 	/**
@@ -319,12 +319,9 @@ class FreshRSS_StatsDAO extends Minz_ModelPdo {
 			ORDER BY count DESC
 			LIMIT 10
 			SQL;
-		$res = $this->fetchAssoc($sql);
-		/** @var list<array{'id':int,'name':string,'category':string,'count':int}>|null $res */
-		if (is_array($res)) {
-			return $res;
-		}
-		return [];
+		/** @var list<array{'id':int,'name':string,'category':string,'count':int|numeric-string}> $res */
+		$res = $this->fetchAssoc($sql) ?? [];
+		return array_map(static fn(array $row): array => ['count' => (int)$row['count']] + $row, $res);
 	}
 
 	/**
@@ -339,12 +336,10 @@ class FreshRSS_StatsDAO extends Minz_ModelPdo {
 			GROUP BY f.id
 			ORDER BY name
 			SQL;
-		$res = $this->fetchAssoc($sql);
-		/** @var list<array{'id':int,'name':string,'last_date':int,'nb_articles':int}>|null $res */
-		if (is_array($res)) {
-			return $res;
-		}
-		return [];
+		/** @var list<array{'id':int,'name':string,'last_date':int|numeric-string,'nb_articles':int|numeric-string}> $res */
+		$res = $this->fetchAssoc($sql) ?? [];
+		return array_map(static fn(array $row): array =>
+			['last_date' => (int)$row['last_date'], 'nb_articles' => (int)$row['nb_articles']] + $row, $res);
 	}
 
 	/**
@@ -417,8 +412,8 @@ class FreshRSS_StatsDAO extends Minz_ModelPdo {
 			$stm->bindValue(':min_priority', $minPriority, PDO::PARAM_INT) &&
 			$stm->bindValue(':max', $max, PDO::PARAM_INT) &&
 			$stm->execute() && is_array($res = $stm->fetchAll(PDO::FETCH_ASSOC))) {
-			/** @var list<array{granularity:string,unread_count:int}> $res */
-			return $res;
+			/** @var list<array{granularity:string,unread_count:int|numeric-string}> $res */
+			return array_map(static fn(array $row): array => ['unread_count' => (int)$row['unread_count']] + $row, $res);
 		} else {
 			$info = $stm === false ? $this->pdo->errorInfo() : $stm->errorInfo();
 			Minz_Log::error('SQL error ' . __METHOD__ . json_encode($info));

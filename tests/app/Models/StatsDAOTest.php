@@ -78,6 +78,36 @@ final class StatsDAOTest extends TestCase {
 		}
 	}
 
+	/** PostgreSQL gives counts as `BIGINT`, which are strings on 32-bit platforms */
+	public static function testPostgreSQLCountsAreIntegers(): void {
+		$dsn = getenv('FRESHRSS_TEST_PGSQL_DSN');
+		if ($dsn === false || $dsn === '') {
+			self::markTestSkipped('FRESHRSS_TEST_PGSQL_DSN is not configured.');
+		}
+		$pdo = new Minz_PdoPgsql($dsn, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+		$prefix = 'stats_counts_test_' . getmypid() . '_';
+		$pdo->setPrefix($prefix);
+		$pdo->exec(<<<SQL
+			CREATE TABLE {$prefix}category (id INT, name TEXT);
+			CREATE TABLE {$prefix}feed (id INT, name TEXT, category INT, priority INT);
+			CREATE TABLE {$prefix}entry (id BIGINT, date BIGINT, id_feed INT, is_read INT);
+			INSERT INTO {$prefix}category VALUES (1, 'C');
+			INSERT INTO {$prefix}feed VALUES (2, 'F', 1, 10);
+			INSERT INTO {$prefix}entry VALUES (1700000000000000, 1700000000, 2, 0);
+			SQL);
+		try {
+			$dao = new FreshRSS_StatsDAOPGSQL('test', $pdo);
+			self::assertSame(1, $dao->calculateFeedByCategory()[0]['data']);
+			self::assertSame(1, $dao->calculateEntryByCategory()[0]['data']);
+			self::assertSame(1, $dao->calculateTopFeed()[0]['count']);
+			self::assertSame(1700000000, $dao->calculateFeedLastDate()[0]['last_date']);
+			self::assertSame(1, $dao->calculateFeedLastDate()[0]['nb_articles']);
+			self::assertSame(1, $dao->getMaxUnreadDates('id', 'day')[0]['unread_count']);
+		} finally {
+			$pdo->exec("DROP TABLE {$prefix}category, {$prefix}feed, {$prefix}entry");
+		}
+	}
+
 	public static function testCalculateEntryAverageFromRepartition(): void {
 		self::assertSame(2.0, FreshRSS_StatsDAO::calculateEntryAverageFromRepartition([0, 2, 4]));
 	}
