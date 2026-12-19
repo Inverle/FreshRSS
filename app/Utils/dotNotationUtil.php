@@ -216,7 +216,7 @@ final class FreshRSS_dotNotation_Util
 							? FreshRSS_dotNotation_Util::getString($attachment, $dotNotation['itemAttachmentLength']) ?? ''
 							: '';
 						if (is_numeric($length)) {
-							$enclosure['length'] = (int)$length;
+							$enclosure['length'] = FreshRSS_Entry::enclosureLength($length);
 						}
 						$enclosures[] = $enclosure;
 					}

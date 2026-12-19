@@ -88,7 +88,7 @@ final class dotNotationUtilTest extends \PHPUnit\Framework\TestCase {
 					"title": "Episode 1",
 					"url": "https://example.net/1",
 					"attachments": [
-						{"url": "https://example.net/1.mp3?a=1&b=2", "mime_type": "audio/mpeg", "size_in_bytes": 1234}
+						{"url": "https://example.net/1.mp3?a=1&b=2", "mime_type": "audio/mpeg", "size_in_bytes": 3000000000}
 					]
 				}
 			]
@@ -107,7 +107,7 @@ final class dotNotationUtilTest extends \PHPUnit\Framework\TestCase {
 		], 'Test');
 		self::assertIsString($rss);
 		self::assertStringContainsString(
-			'<media:content url="https://example.net/1.mp3?a=1&amp;b=2" type="audio/mpeg" length="1234">', $rss);
+			'<media:content url="https://example.net/1.mp3?a=1&amp;b=2" type="audio/mpeg" length="3000000000">', $rss);
 		try {
 			$dom = Dom\XMLDocument::createFromString($rss);
 		} catch (Throwable $ex) { // @phpstan-ignore catch.neverThrown (the XML parser throws on malformed documents, not disclosed in the PHP stubs)

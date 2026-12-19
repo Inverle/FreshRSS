@@ -199,7 +199,12 @@ class FreshRSS_Entry extends Minz_Model {
 		return preg_match('/(?P<delim>[\'"])' . preg_quote($link, '/') . '(?P=delim)/', $html) == 1;
 	}
 
-	/** @param array{url?:string,length?:int,medium?:string,type?:string} $enclosure */
+	/** @return int|float A float on 32-bit platforms, where an integer is limited to 2 GiB */
+	public static function enclosureLength(int|float|string $length): int|float {
+		return PHP_INT_SIZE < 8 ? min((float)$length, 2 ** 53) : (int)$length;
+	}
+
+	/** @param array{url?:string,length?:int|float,medium?:string,type?:string} $enclosure */
 	private static function enclosureIsImage(array $enclosure): bool {
 		$elink = $enclosure['url'] ?? '';
 		$length = $enclosure['length'] ?? 0;
@@ -288,7 +293,7 @@ class FreshRSS_Entry extends Minz_Model {
 			}
 			$credits = $enclosure['credit'] ?? '';
 			$description = is_string($enclosure['description'] ?? null) ? nl2br($enclosure['description'], true) : '';
-			$length = is_numeric($enclosure['length'] ?? null) ? (int)$enclosure['length'] : 0;
+			$length = is_numeric($enclosure['length'] ?? null) ? self::enclosureLength($enclosure['length']) : 0;
 			$medium = is_string($enclosure['medium'] ?? null) ? $enclosure['medium'] : '';
 			$mime = is_string($enclosure['type'] ?? null) ? $enclosure['type'] : '';
 			$thumbnails = $enclosure['thumbnails'] ?? null;
@@ -1337,7 +1342,7 @@ class FreshRSS_Entry extends Minz_Model {
 							(self::enclosureIsImage($enclosure) ? 'image' : ''),
 					];
 				if (!empty($enclosure['length'])) {
-					$media['length'] = (int)$enclosure['length'];
+					$media['length'] = self::enclosureLength($enclosure['length']);
 				}
 				$item['enclosure'][] = $media;
 			}

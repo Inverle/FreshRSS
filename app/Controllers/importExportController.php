@@ -629,7 +629,7 @@ class FreshRSS_importExport_Controller extends FreshRSS_ActionController {
 						$enclosure['type'] = $media['type'];
 					}
 					if (is_numeric($media['length'] ?? null)) {
-						$enclosure['length'] = (int)$media['length'];
+						$enclosure['length'] = FreshRSS_Entry::enclosureLength($media['length']);
 					}
 					$enclosures[] = $enclosure;
 				}

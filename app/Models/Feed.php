@@ -938,7 +938,7 @@ class FreshRSS_Feed extends Minz_Model {
 							$attributeEnclosure['medium'] = $medium;
 						}
 						if ($length != '') {
-							$attributeEnclosure['length'] = (int)$length;
+							$attributeEnclosure['length'] = FreshRSS_Entry::enclosureLength($length);
 						}
 						if ($height != '') {
 							$attributeEnclosure['height'] = (int)$height;
