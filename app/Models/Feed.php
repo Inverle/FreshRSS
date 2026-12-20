@@ -20,6 +20,14 @@ class FreshRSS_Feed extends Minz_Model {
 	 */
 	public const KIND_HTML_XPATH = 10;
 	/**
+	 * Normal HTML with CSS selectors scraping
+	 * @var int
+	 */
+	public const KIND_HTML_CSS = 12;
+	/** Keys of the `css_selectors` attribute, same naming conventions as for the `xpath` attribute */
+	public const CSS_SELECTORS_KEYS = ['item', 'itemTitle', 'itemContent', 'itemUri', 'itemAuthor', 'itemTimestamp', 'itemTimeFormat',
+		'itemThumbnail', 'itemCategories', 'itemUid'];
+	/**
 	 * Normal XML with XPath scraping
 	 * @var int
 	 */
@@ -1145,7 +1153,7 @@ class FreshRSS_Feed extends Minz_Model {
 		// Same naming conventions than https://rss-bridge.github.io/rss-bridge/Bridge_API/XPathAbstract.html
 		// https://rss-bridge.github.io/rss-bridge/Bridge_API/BridgeAbstract.html#collectdata
 		/** @var array<string,string> $xPathSettings */
-		$xPathSettings = $this->attributeArray('xpath');
+		$xPathSettings = $this->attributeArray($this->kind() === FreshRSS_Feed::KIND_HTML_CSS ? 'css_selectors' : 'xpath');
 		$xPathFeedTitle = $xPathSettings['feedTitle'] ?? '';
 		$xPathItem = $xPathSettings['item'] ?? '';
 		$xPathItemTitle = $xPathSettings['itemTitle'] ?? '';
@@ -1177,6 +1185,7 @@ class FreshRSS_Feed extends Minz_Model {
 		try {
 			switch ($this->kind()) {
 				case FreshRSS_Feed::KIND_HTML_XPATH:
+				case FreshRSS_Feed::KIND_HTML_CSS:
 					$doc = Dom\HTMLDocument::createFromString($html, LIBXML_NOERROR | Dom\HTML_NO_DEFAULT_NS);
 					$doc->characterSet = 'UTF-8';
 					break;
@@ -1201,10 +1210,34 @@ class FreshRSS_Feed extends Minz_Model {
 				return is_string($result) ? $result : '';
 			};
 
+			$view->rss_base = htmlspecialchars(trim($xpathEvaluateString('//base/@href')), ENT_COMPAT, 'UTF-8');
+			if ($this->kind() === FreshRSS_Feed::KIND_HTML_CSS) {
+				// CSS selectors cannot target attributes, hence an `::attr(name)` suffix, implied for links and images
+				$xPathItemUri .= $xPathItemUri == '' || str_contains($xPathItemUri, '::attr(') ? '' : '::attr(href)';
+				$xPathItemThumbnail .= $xPathItemThumbnail == '' || str_contains($xPathItemThumbnail, '::attr(') ? '' : '::attr(src)';
+				$xPathEvaluate = static function (string $expression, Dom\Node|\DOMNode|null $contextNode = null) use ($doc, $xpath): mixed {
+					preg_match('/^(.*?)(::attr\(([\w-]+)\))?$/s', trim($expression), $matches);
+					$selector = trim($matches[1] ?? '');
+					$contextNode = $contextNode instanceof Dom\Element ? $contextNode : $doc;
+					$nodes = $selector === '' || $selector === ':scope' ? $xpath->query('.', $contextNode) : $contextNode->querySelectorAll($selector);
+					if (empty($matches[3])) {
+						return $nodes;
+					}
+					$node = $nodes->item(0);
+					return $node instanceof Dom\Element ? ($node->getAttribute($matches[3]) ?? '') : '';
+				};
+				$xpathEvaluateString = static function (string $expression, Dom\Node|\DOMNode|null $contextNode = null) use ($xPathEvaluate): string {
+					$result = $xPathEvaluate($expression, $contextNode);
+					if ($result instanceof Dom\NodeList || $result instanceof \DOMNodeList) {
+						$node = $result->item(0);
+						$result = $node instanceof Dom\Node || $node instanceof \DOMNode ? $node->textContent : '';	// No `Dom\Node` with the polyfill before PHP 8.3
+					}
+					return trim(preg_replace('/\s+/', ' ', $result) ?? '');
+				};
+			}
 			$view->rss_title = $xPathFeedTitle == '' ? $this->name() :
 				htmlspecialchars($xpathEvaluateString($xPathFeedTitle), ENT_COMPAT, 'UTF-8');
-			$view->rss_base = htmlspecialchars(trim($xpathEvaluateString('//base/@href')), ENT_COMPAT, 'UTF-8');
-			$nodes = @$xpath->query($xPathItem);
+			$nodes = $this->kind() === FreshRSS_Feed::KIND_HTML_CSS ? $doc->querySelectorAll($xPathItem) : @$xpath->query($xPathItem);
 			if ($nodes->length === 0) {
 				return null;
 			}
@@ -1427,6 +1460,7 @@ class FreshRSS_Feed extends Minz_Model {
 		$filename = $simplePie->get_cache_filename($url);
 		switch ($this->kind) {
 			case FreshRSS_Feed::KIND_HTML_XPATH:
+			case FreshRSS_Feed::KIND_HTML_CSS:
 			case FreshRSS_Feed::KIND_HTML_XPATH_JSON_DOTNOTATION:
 				return CACHE_PATH . '/' . $filename . '.html';
 			case FreshRSS_Feed::KIND_XML_XPATH:

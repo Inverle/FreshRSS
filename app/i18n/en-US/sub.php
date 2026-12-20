@@ -90,6 +90,36 @@ return array(
 		'keep_min' => 'Minimum number of articles to keep',	// IGNORE
 		'kind' => array(
 			'_' => 'Type of feed source',	// IGNORE
+			'html_css' => array(
+				'_' => 'HTML + CSS selectors (Web scraping)',	// IGNORE
+				'feed_title' => array(
+					'help' => 'Example: <code>title</code>',	// IGNORE
+				),
+				'help' => '<dfn><a href="https://developer.mozilla.org/docs/Web/CSS/CSS_selectors" target="_blank">CSS selectors</a></dfn> are a simpler alternative to XPath for Web scraping. Append <code>::attr(name)</code> to a selector to take an attribute instead of the text, and use <code>:scope</code> for the item itself.',	// IGNORE
+				'item' => array(
+					'help' => 'Example: <code>div.news-item</code>',	// IGNORE
+				),
+				'item_content' => array(
+					'help' => 'Example to take the full item: <code>:scope</code>',	// IGNORE
+				),
+				'item_thumbnail' => array(
+					'help' => 'The <code>src</code> attribute is taken by default. Example: <code>img</code>',	// IGNORE
+				),
+				'item_timestamp' => array(
+					'help' => 'Example: <code>time::attr(datetime)</code>. The result will be parsed by <a href="https://www.php.net/strtotime" target="_blank"><code>strtotime()</code></a>',	// IGNORE
+				),
+				'item_title' => array(
+					'help' => 'Example: <code>h2</code>',	// IGNORE
+				),
+				'item_uid' => array(
+					'help' => 'Optional. Example with an attribute of the item itself: <code>::attr(data-id)</code>',	// IGNORE
+				),
+				'item_uri' => array(
+					'help' => 'The <code>href</code> attribute is taken by default. Example: <code>h2 &gt; a</code>',	// IGNORE
+				),
+				'relative' => 'CSS selector (relative to item) for:',	// IGNORE
+				'selector' => 'CSS selector for:',	// IGNORE
+			),
 			'html_json' => array(
 				'_' => 'HTML + XPath + JSON dot notation (JSON in HTML)',	// IGNORE
 				'xpath' => array(

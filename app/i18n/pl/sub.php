@@ -90,6 +90,36 @@ return array(
 		'keep_min' => 'Minimalna liczba wiadomości do przechowywania',
 		'kind' => array(
 			'_' => 'Rodzaj źródła kanału',
+			'html_css' => array(
+				'_' => 'HTML + selektory CSS (Web scraping)',
+				'feed_title' => array(
+					'help' => 'Przykład: <code>title</code>',
+				),
+				'help' => '<dfn><a href="https://developer.mozilla.org/docs/Web/CSS/CSS_selectors" target="_blank">Selektory CSS</a></dfn> są prostszą alternatywą dla XPath przy wydobywaniu (scrape’owaniu) danych ze stron internetowych. Aby zamiast tekstu pobrać atrybut, dopisz do selektora <code>::attr(nazwa)</code>, a do samej wiadomości odwołaj się przez <code>:scope</code>.',
+				'item' => array(
+					'help' => 'Przykład: <code>div.news-item</code>',
+				),
+				'item_content' => array(
+					'help' => 'Następujący selektor uwzględni całą wiadomość: <code>:scope</code>',
+				),
+				'item_thumbnail' => array(
+					'help' => 'Domyślnie pobierany jest atrybut <code>src</code>. Przykład: <code>img</code>',
+				),
+				'item_timestamp' => array(
+					'help' => 'Przykład: <code>time::attr(datetime)</code>. Wynik zostanie przetworzony za pomocą funkcji <a href="https://www.php.net/strtotime" target="_blank"><code>strtotime()</code></a>',
+				),
+				'item_title' => array(
+					'help' => 'Przykład: <code>h2</code>',
+				),
+				'item_uid' => array(
+					'help' => 'Opcjonalne. Przykład z atrybutem samej wiadomości: <code>::attr(data-id)</code>',
+				),
+				'item_uri' => array(
+					'help' => 'Domyślnie pobierany jest atrybut <code>href</code>. Przykład: <code>h2 &gt; a</code>',
+				),
+				'relative' => 'Selektor CSS (względem wiadomości) dla:',
+				'selector' => 'Selektor CSS dla:',
+			),
 			'html_json' => array(
 				'_' => 'HTML + XPath + notacja kropkowa JSON (JSON w HTML-u)',
 				'xpath' => array(

@@ -16,6 +16,7 @@ class FreshRSS_Export_Service {
 
 	final public const FRSS_NAMESPACE = 'https://freshrss.org/opml';
 	final public const TYPE_HTML_XPATH = 'HTML+XPath';
+	final public const TYPE_HTML_CSS = 'HTML+CSS';
 	final public const TYPE_XML_XPATH = 'XML+XPath';
 	final public const TYPE_RSS_ATOM = 'rss';
 	final public const TYPE_JSON_DOTPATH = 'JSON+DotPath';	// Legacy 1.24.0-dev
@@ -60,6 +61,9 @@ class FreshRSS_Export_Service {
 			switch ($feed->kind()) {
 				case FreshRSS_Feed::KIND_HTML_XPATH:
 					$outline['type'] = self::TYPE_HTML_XPATH;
+					break;
+				case FreshRSS_Feed::KIND_HTML_CSS:
+					$outline['type'] = self::TYPE_HTML_CSS;
 					break;
 				case FreshRSS_Feed::KIND_XML_XPATH:
 					$outline['type'] = self::TYPE_XML_XPATH;
@@ -116,6 +120,12 @@ class FreshRSS_Export_Service {
 				$outline['frss:xPathItemThumbnail'] = $xPathSettings['itemThumbnail'] ?? null;
 				$outline['frss:xPathItemCategories'] = $xPathSettings['itemCategories'] ?? null;
 				$outline['frss:xPathItemUid'] = $xPathSettings['itemUid'] ?? null;
+			} elseif ($feed->kind() === FreshRSS_Feed::KIND_HTML_CSS) {
+				/** @var array<string,string> */
+				$cssSettings = $feed->attributeArray('css_selectors') ?? [];
+				foreach (FreshRSS_Feed::CSS_SELECTORS_KEYS as $key) {
+					$outline['frss:css' . ucfirst($key)] = $cssSettings[$key] ?? null;
+				}
 			} elseif ($feed->kind() === FreshRSS_Feed::KIND_JSON_DOTNOTATION || $feed->kind() === FreshRSS_Feed::KIND_HTML_XPATH_JSON_DOTNOTATION) {
 				/** @var array<string,string> */
 				$jsonSettings = $feed->attributeArray('json_dotnotation') ?? [];

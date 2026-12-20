@@ -279,6 +279,12 @@ class FreshRSS_subscription_Controller extends FreshRSS_ActionController {
 					$xPathSettings['itemUid'] = Minz_Request::paramString('xPathItemUid', true);
 				if (!empty($xPathSettings))
 					$feed->_attribute('xpath', $xPathSettings);
+			} elseif ($feed->kind() === FreshRSS_Feed::KIND_HTML_CSS) {
+				$cssSettings = [];
+				foreach (FreshRSS_Feed::CSS_SELECTORS_KEYS as $key) {
+					$cssSettings[$key] = Minz_Request::paramString('css' . ucfirst($key), true);
+				}
+				$feed->_attribute('css_selectors', array_filter($cssSettings, static fn(string $value): bool => $value !== '') ?: null);
 			} elseif ($feed->kind() === FreshRSS_Feed::KIND_JSON_DOTNOTATION || $feed->kind() === FreshRSS_Feed::KIND_HTML_XPATH_JSON_DOTNOTATION) {
 				$jsonSettings = [];
 				if (Minz_Request::paramString('jsonFeedTitle') !== '') {

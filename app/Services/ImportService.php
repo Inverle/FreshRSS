@@ -170,6 +170,9 @@ class FreshRSS_Import_Service {
 				case strtolower(FreshRSS_Export_Service::TYPE_HTML_XPATH):
 					$feed->_kind(FreshRSS_Feed::KIND_HTML_XPATH);
 					break;
+				case strtolower(FreshRSS_Export_Service::TYPE_HTML_CSS):
+					$feed->_kind(FreshRSS_Feed::KIND_HTML_CSS);
+					break;
 				case strtolower(FreshRSS_Export_Service::TYPE_XML_XPATH):
 					$feed->_kind(FreshRSS_Feed::KIND_XML_XPATH);
 					break;
@@ -270,6 +273,16 @@ class FreshRSS_Import_Service {
 			}
 			if (!empty($xPathSettings)) {
 				$feed->_attribute('xpath', $xPathSettings);
+			}
+
+			$cssSettings = [];
+			foreach (FreshRSS_Feed::CSS_SELECTORS_KEYS as $key) {
+				if (isset($feed_elt['frss:css' . ucfirst($key)])) {
+					$cssSettings[$key] = $feed_elt['frss:css' . ucfirst($key)];
+				}
+			}
+			if (!empty($cssSettings)) {
+				$feed->_attribute('css_selectors', $cssSettings);
 			}
 
 			$jsonSettings = [];

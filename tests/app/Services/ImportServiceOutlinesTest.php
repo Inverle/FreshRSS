@@ -62,4 +62,22 @@ final class ImportServiceOutlinesTest extends PHPUnit\Framework\TestCase {
 		self::assertSame('https://example.net/42.xml', $categories_to_feeds[42][0]['xmlUrl']);
 		self::assertSame('https://example.net/gh.xml', $categories_to_feeds['Github'][0]['xmlUrl']);
 	}
+
+	public function test_cssSelectors_exportedAndImported(): void {
+		$cssSelectors = ['item' => 'ul.news > li', 'itemTitle' => 'h2', 'itemUri' => 'h2 > a', 'itemTimestamp' => 'time::attr(datetime)'];
+		$feed = new FreshRSS_Feed('https://example.net/news.html', validate: false);
+		$feed->_kind(FreshRSS_Feed::KIND_HTML_CSS);
+		$feed->_attribute('css_selectors', $cssSelectors);
+
+		$outline = FreshRSS_Export_Service::feedsToOutlines([$feed])[0];
+		self::assertSame('HTML+CSS', $outline['type']);
+		self::assertSame('time::attr(datetime)', $outline['frss:cssItemTimestamp']);
+
+		$importService = new FreshRSS_Import_Service();
+		$method = new ReflectionMethod($importService, 'createFeed');
+		$imported = $method->invoke($importService, array_filter($outline, 'is_string'), new FreshRSS_Category('Test'), true);
+		self::assertInstanceOf(FreshRSS_Feed::class, $imported);
+		self::assertSame(FreshRSS_Feed::KIND_HTML_CSS, $imported->kind());
+		self::assertSame($cssSelectors, $imported->attributeArray('css_selectors'));
+	}
 }

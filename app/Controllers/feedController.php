@@ -98,6 +98,7 @@ class FreshRSS_feed_Controller extends FreshRSS_ActionController {
 				}
 				break;
 			case FreshRSS_Feed::KIND_HTML_XPATH:
+			case FreshRSS_Feed::KIND_HTML_CSS:
 			case FreshRSS_Feed::KIND_XML_XPATH:
 				$feed->_website($url);
 				break;
@@ -277,6 +278,12 @@ class FreshRSS_feed_Controller extends FreshRSS_ActionController {
 				if (!empty($xPathSettings)) {
 					$attributes['xpath'] = $xPathSettings;
 				}
+			} elseif ($feed_kind === FreshRSS_Feed::KIND_HTML_CSS) {
+				$cssSettings = [];
+				foreach (['feedTitle', ...FreshRSS_Feed::CSS_SELECTORS_KEYS] as $key) {
+					$cssSettings[$key] = Minz_Request::paramString('css' . ucfirst($key), true);
+				}
+				$attributes['css_selectors'] = array_filter($cssSettings, static fn(string $value): bool => $value !== '') ?: null;
 			} elseif ($feed_kind === FreshRSS_Feed::KIND_JSON_DOTNOTATION || $feed_kind === FreshRSS_Feed::KIND_HTML_XPATH_JSON_DOTNOTATION) {
 				$jsonSettings = [];
 				if (Minz_Request::paramString('jsonFeedTitle') !== '') {
@@ -568,6 +575,11 @@ class FreshRSS_feed_Controller extends FreshRSS_ActionController {
 					$simplePie = $feed->loadHtmlXpath();
 					if ($simplePie === null) {
 						throw new FreshRSS_Feed_Exception('HTML+XPath Web scraping failed for [' . $feed->url(false) . ']');
+					}
+				} elseif ($feed->kind() === FreshRSS_Feed::KIND_HTML_CSS) {
+					$simplePie = $feed->loadHtmlXpath();
+					if ($simplePie === null) {
+						throw new FreshRSS_Feed_Exception('HTML+CSS Web scraping failed for [' . $feed->url(false) . ']');
 					}
 				} elseif ($feed->kind() === FreshRSS_Feed::KIND_XML_XPATH) {
 					$simplePie = $feed->loadHtmlXpath();
