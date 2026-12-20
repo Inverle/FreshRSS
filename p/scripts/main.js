@@ -544,9 +544,6 @@ function toggleContent(new_active, old_active, skipping) {
 
 	if (new_active.classList.contains('active')) {
 		show_article_content(new_active);
-		if (context.does_lazyload && !skipping) {
-			loadLazyImages(new_active);
-		}
 	} else {
 		hide_article_content(new_active);
 	}
