@@ -480,6 +480,7 @@ function show_article_content(flux) {
 		const content = article_content_fragment(template);
 		enforce_referrer_allowlist(content);
 		template.replaceWith(content);
+		set_ids_from_sanitized(flux);
 	}
 }
 
