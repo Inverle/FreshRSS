@@ -34,8 +34,6 @@ return array(
 		'information' => 'Information',	// IGNORE
 		'open' => 'Öppna kategori',
 		'opml_url' => 'OPML-URL',
-		'position' => 'Visningsposition',
-		'position_help' => 'För att styra kategoriernas sorteringsordning',
 		'title' => 'Titel',
 	),
 	'feed' => array(
@@ -92,6 +90,36 @@ return array(
 		'keep_min' => 'Minsta antal artiklar att behålla',
 		'kind' => array(
 			'_' => 'Typ av flödeskälla',
+			'html_css' => array(
+				'_' => 'HTML + CSS selectors (Web scraping)',	// TODO
+				'feed_title' => array(
+					'help' => 'Example: <code>title</code>',	// TODO
+				),
+				'help' => '<dfn><a href="https://developer.mozilla.org/docs/Web/CSS/CSS_selectors" target="_blank">CSS selectors</a></dfn> are a simpler alternative to XPath for Web scraping. Append <code>::attr(name)</code> to a selector to take an attribute instead of the text, and use <code>:scope</code> for the item itself.',	// TODO
+				'item' => array(
+					'help' => 'Example: <code>div.news-item</code>',	// TODO
+				),
+				'item_content' => array(
+					'help' => 'Example to take the full item: <code>:scope</code>',	// TODO
+				),
+				'item_thumbnail' => array(
+					'help' => 'The <code>src</code> attribute is taken by default. Example: <code>img</code>',	// TODO
+				),
+				'item_timestamp' => array(
+					'help' => 'Example: <code>time::attr(datetime)</code>. The result will be parsed by <a href="https://www.php.net/strtotime" target="_blank"><code>strtotime()</code></a>',	// TODO
+				),
+				'item_title' => array(
+					'help' => 'Example: <code>h2</code>',	// TODO
+				),
+				'item_uid' => array(
+					'help' => 'Optional. Example with an attribute of the item itself: <code>::attr(data-id)</code>',	// TODO
+				),
+				'item_uri' => array(
+					'help' => 'The <code>href</code> attribute is taken by default. Example: <code>h2 &gt; a</code>',	// TODO
+				),
+				'relative' => 'CSS selector (relative to item) for:',	// TODO
+				'selector' => 'CSS selector for:',	// TODO
+			),
 			'html_json' => array(
 				'_' => 'HTML + XPath + JSON-punktnotation (JSON i HTML)',
 				'xpath' => array(
@@ -216,14 +244,6 @@ return array(
 		'number_entries' => 'Artiklar: %d',
 		'open_feed' => 'Öppna flödet %s',
 		'path_entries_conditions' => 'Villkor för innehållshämtning',
-		'priority' => array(
-			'_' => 'Synlighet',
-			'category' => 'Visa i sin kategori',
-			'feed' => 'Visa i sitt flöde',
-			'hidden' => 'Visa inte',
-			'important' => 'Visa i viktiga flöden',
-			'main_stream' => 'Visa i huvudflödet',
-		),
 		'proxy' => 'Ange en proxy för att hämta det här flödet',
 		'proxy_help' => 'Välj ett protokoll (t.ex. SOCKS5) och ange proxyadressen (t.ex. <kbd>127.0.0.1:1080</kbd> eller <kbd>användarnamn:lösenord@127.0.0.1:1080</kbd>)',
 		'reset_favicon' => 'Återställ till standard',
@@ -296,6 +316,18 @@ return array(
 		),
 		'subscription_management' => 'Prenumerationshantering',
 		'subscription_tools' => 'Prenumerationsverktyg',
+	),
+	'priority' => array(
+		'_' => 'Visibility',	// TODO
+		'category' => 'Show in its category',	// TODO
+		'feed' => 'Show in its feed',	// TODO
+		'hidden' => 'Do not show',	// TODO
+		'important' => 'Show in important feeds',	// TODO
+		'main_stream' => 'Show in main stream',	// TODO
+		'use_category_setting' => array(
+			'_' => 'Use category setting',	// TODO
+			'help' => 'Category setting: %s',	// TODO
+		),
 	),
 	'tag' => array(
 		'auto_label' => 'Lägg till den här etiketten på nya artiklar',
