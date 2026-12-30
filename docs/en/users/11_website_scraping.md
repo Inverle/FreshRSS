@@ -7,12 +7,52 @@ FreshRSS has a built-in [Web scraping](https://en.wikipedia.org/wiki/Web_scrapin
 Go to “Subscription Management” where a new feed can be added.
 Change the “Type of feed source” to one of:
 - “HTML + XPath (Web scraping)”
-- JSON Feed (see [`jsonfeed.org`](https://www.jsonfeed.org/))
-- JSON (Dotted paths)
+- “HTML + CSS selectors (Web scraping)”
+- “XML + XPath”
+- “JSON Feed” (see [`jsonfeed.org`](https://www.jsonfeed.org/))
+- “JSON (dot notation)”
+- “HTML + XPath + JSON dot notation (JSON in HTML)”
+- “Plain text (show diff)”
 
 An additional list of text boxes to configure the Web scraping will show.
 
 For HTML + XPath, [XPath 1.0](https://www.w3.org/TR/xpath-10/) is used as traversing language.
+
+For HTML + CSS selectors, [CSS selectors](https://developer.mozilla.org/docs/Web/CSS/Guides/Selectors) are used instead, which are often simpler to write.
+
+### Get the CSS selector
+
+Firefox and Chromium: in the built-in “inspect” tool, right click on the node in the HTML, and chose “Copy” and “CSS Selector” (“Copy selector” in Chromium).
+Such a selector is often longer than needed: a class of the element (e.g. `div.news-item`) is usually enough.
+
+One selector finds the news items in the page, and the other ones are relative to each item. Suppose the page looks like this:
+
+```html
+<ul class="news">
+	<li data-id="123">
+		<h2><a href="/news/123">Some news item</a></h2>
+		<img src="/images/123.png" alt="" />
+		<p>Content of the news</p>
+		<time datetime="2026-12-01T10:00:00+01:00">1 December</time>
+	</li>
+</ul>
+```
+
+Then the items are found by `ul.news > li`, and within each item, the title is `h2` and the content is `p`.
+
+A CSS selector finds elements, of which the text is used. To take the value of an attribute instead, append `::attr(name)` to the selector
+(this is not standard CSS, but a convention used by other scraping tools):
+
+- The date is `time::attr(datetime)`.
+- The link is `h2 > a` and the thumbnail is `img`: for those two, the `href` and `src` attributes are taken by default.
+	Another attribute can be chosen like `img::attr(data-src)`.
+- The item itself is designated by `:scope` (e.g. to take the full item as content), which can be left out before an attribute:
+	the unique ID is `::attr(data-id)`.
+
+The selectors supported are those of PHP: the pseudo-classes of browsers (e.g. `:not()`, `:has()`, `:nth-child()`) work,
+but a relative selector cannot start with a combinator or `:scope` (not `> a` nor `:scope > a`).
+With PHP older than 8.4, only simpler selectors are supported.
+Static strings and computations are not possible: use the XPath mode for those.
 
 ### Get the XPath path
 

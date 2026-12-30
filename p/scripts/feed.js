@@ -152,6 +152,24 @@ function init_valid_xpath(parent) {
 	}
 }
 
+/** Automatically validate CSS selector textarea fields, with their optional `::attr(name)` suffix */
+function init_valid_css(parent) {
+	const listener = (textarea) => {
+		try {
+			document.createDocumentFragment().querySelector(textarea.value.trim().replace(/::attr\([\w-]+\)$/, '') || '*');
+			textarea.setCustomValidity('');
+		} catch (ex) {
+			textarea.setCustomValidity(ex);
+		}
+	};
+
+	const textareas = parent.querySelectorAll('textarea.valid-css');
+	for (const textarea of textareas) {
+		textarea.addEventListener('change', (e) => listener(e.target));
+		listener(textarea);
+	}
+}
+
 function init_feed_afterDOM() {
 	if (!window.init_slider) {
 		if (window.console) {
@@ -171,6 +189,7 @@ function init_feed_afterDOM() {
 			init_password_observers(slider);
 			init_url_observers(slider);
 			init_valid_xpath(slider);
+			init_valid_css(slider);
 		});
 		init_slider(slider);
 		init_archiving(slider);
@@ -183,6 +202,7 @@ function init_feed_afterDOM() {
 		init_disable_elements_on_update(document.body);
 		init_password_observers(document.body);
 		init_valid_xpath(document.body);
+		init_valid_css(document.body);
 	}
 
 	init_configuration_alert();
