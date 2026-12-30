@@ -2933,6 +2933,8 @@ function init_navigation_handler() {
 		let scroll_target = document.documentElement;
 		if (context.current_view === 'global') {
 			scroll_target = document.querySelector('#panel');
+		} else if (getListWithPanel()) {	// The article scrolls in its own panel
+			scroll_target = document.querySelector('.flux.active > .flux_content') || getListWithPanel();
 		}
 		// By history entry: several of them have the same hash (e.g. none)
 		window.hashPos[window.navigation.currentEntry.key] = scroll_target.scrollTop;
