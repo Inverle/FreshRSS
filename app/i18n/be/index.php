@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Атрымана ўчора',
 		),
 		'rss_of' => 'RSS-стужка %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Асноўная стужка',
 		'title_fav' => 'Абранае',
 		'title_global' => 'Глабальны выгляд',

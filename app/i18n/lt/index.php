@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Gauta vakar',
 		),
 		'rss_of' => '%s RSS kanalas',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Pagrindinis srautas',
 		'title_fav' => 'Mėgstami',
 		'title_global' => 'Bendras vaizdas',

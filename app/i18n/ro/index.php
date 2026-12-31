@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Primit ieri',
 		),
 		'rss_of' => 'Flux RSS pentru %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Flux principal',
 		'title_fav' => 'Favorite',
 		'title_global' => 'Vizualizare globală',

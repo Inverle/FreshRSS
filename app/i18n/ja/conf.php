@@ -63,6 +63,13 @@ return array(
 				'help' => '0に設定すると、折りたたまずにすべてのタグを表示します。',
 			),
 		),
+		'article_panel' => array(
+			'_' => 'Open articles of the normal view',	// TODO
+			'below' => 'In a panel below the list',	// TODO
+			'help' => 'On small screens, articles always open in the list',	// TODO
+			'none' => 'In the list',	// TODO
+			'side' => 'In a panel next to the list',	// TODO
+		),
 		'darkMode' => array(
 			'_' => '自動ダークモード',
 			'auto' => '有効',

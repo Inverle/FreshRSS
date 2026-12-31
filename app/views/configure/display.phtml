@@ -128,6 +128,19 @@
 			</div>
 		</div>
 
+		<?php $articlePanel = FreshRSS_Context::userConf()->article_panel; ?>
+		<div class="form-group">
+			<label class="group-name" for="article_panel"><?= _t('conf.display.article_panel') ?></label>
+			<div class="group-controls">
+				<select name="article_panel" id="article_panel">
+					<option value="none"<?= $articlePanel === 'none' ? ' selected="selected"' : '' ?>><?= _t('conf.display.article_panel.none') ?></option>
+					<option value="side"<?= $articlePanel === 'side' ? ' selected="selected"' : '' ?>><?= _t('conf.display.article_panel.side') ?></option>
+					<option value="below"<?= $articlePanel === 'below' ? ' selected="selected"' : '' ?>><?= _t('conf.display.article_panel.below') ?></option>
+				</select>
+				<p class="help"><?= _i('help') ?> <?= _t('conf.display.article_panel.help') ?></p>
+			</div>
+		</div>
+
 		<?php $topline_website = FreshRSS_Context::userConf()->topline_website; ?>
 		<div class="form-group">
 			<label class="group-name" for="topline_website"><?= _t('conf.display.website.label') ?></label>

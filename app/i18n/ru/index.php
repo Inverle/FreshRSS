@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Получено вчера',
 		),
 		'rss_of' => 'RSS-лента %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Основной поток',
 		'title_fav' => 'Избранное',
 		'title_global' => 'Глобальный вид',

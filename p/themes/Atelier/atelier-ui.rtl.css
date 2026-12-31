@@ -1849,6 +1849,91 @@ main.prompt h1,
 	}
 }
 
+/* The article panel of the normal view (see frss.css, also for the media query) is a second card, beside or below the list. */
+
+@media screen and (scripting: enabled) and (min-width: 1000px) and (min-height: 500px) {
+	body:is(.article_panel_side, .article_panel_below) {
+		#global::before,
+		.flux.active > .flux_content {
+			box-sizing: border-box;
+			margin: 0 0.5rem 1rem;
+			border: 1px solid var(--border);
+			border-radius: var(--at-radius-l);
+		}
+
+		#global::before {
+			background: var(--card);
+			box-shadow: var(--at-shadow-md);
+		}
+
+		/* A long date takes two lines instead of leaving the panel. */
+		.flux .flux_content > footer > .bottom > .item.date {
+			flex-shrink: 1;
+			white-space: normal;
+		}
+	}
+
+	body.article_panel_side {
+		/* Physical margins: an article has its own direction. */
+		#global::before,
+		.flux.active > .flux_content {
+			margin-left: 0;
+		}
+
+		&:dir(rtl) #global::before,
+		&:dir(rtl) .flux.active > .flux_content {
+			margin-right: 0;
+			margin-left: 0.5rem;
+		}
+
+		/* The list is too narrow for the columns of the row: the feed and the controls share the first line, with the title, date and excerpt below at full width. The class is doubled to outrank the placement by website setting above. */
+		.flux .flux_header {
+			display: flex;
+			padding-block-start: 0.25rem;
+			padding-inline: 0.25rem;
+		}
+
+		.flux .flux_header.flux_header > .item.website {
+			align-self: center;
+			margin-inline-start: 0.25rem;
+		}
+
+		.flux .flux_header.flux_header > .item.website > .item-element {
+			padding-block: 0;
+		}
+
+		.flux_header > .item.website .favicon {
+			flex-shrink: 0;
+		}
+
+		.flux .flux_header.flux_header > .item.titleAuthorSummaryDate {
+			padding: 0 0.75rem 0.625rem;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.flux .flux_header.flux_header > .item.titleAuthorSummaryDate > :is(.title, .date, .summary) {
+			margin: 0;
+			padding: 0;
+			align-self: auto;
+		}
+
+		.flux .flux_header.flux_header > .item.titleAuthorSummaryDate > .title {
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+
+		.flux .flux_header.flux_header > .item.titleAuthorSummaryDate > .summary {
+			order: 1;
+		}
+	}
+
+	body.article_panel_below #global > #stream {
+		margin-block-end: 0.5rem;
+	}
+}
+
 /* Date separator: a compact section header, not a label floating next to a decorative rule. The full-width surface also gives the first row a clear and stable starting edge. */
 .transition {
 	margin: 0 0.5rem;

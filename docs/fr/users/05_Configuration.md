@@ -93,6 +93,17 @@ quatre réglages disponibles :
 * **Large** qui affiche le contenu jusqu’à 1000 pixels
 * **Pas de limite** qui affiche le contenu sur 100% de la place disponible
 
+### Panneau de l’article
+
+Dans la vue normale, un article s’ouvre par défaut dans la liste. Il peut
+aussi s’ouvrir dans son propre panneau, toujours au même endroit : à côté de
+la liste ou sous la liste. La liste et le panneau défilent séparément.
+À côté de la liste, l’article utilise toute la largeur du panneau, quelle que
+soit la largeur du contenu.
+
+Dans les fenêtres de moins de 1000 × 500 pixels, et à l’impression, les
+articles sont affichés dans la liste, comme avec le réglage par défaut.
+
 ### Icônes d’article
 
 Veuillez noter que cette section n’affecte que la vue normale.

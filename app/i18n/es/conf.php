@@ -63,6 +63,13 @@ return array(
 				'help' => '0 significa: mostrar todas las etiquetas y que no estén colapsadas',
 			),
 		),
+		'article_panel' => array(
+			'_' => 'Open articles of the normal view',	// TODO
+			'below' => 'In a panel below the list',	// TODO
+			'help' => 'On small screens, articles always open in the list',	// TODO
+			'none' => 'In the list',	// TODO
+			'side' => 'In a panel next to the list',	// TODO
+		),
 		'darkMode' => array(
 			'_' => 'Modo oscuro automático',
 			'auto' => 'Automático',

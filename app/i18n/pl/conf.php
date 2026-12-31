@@ -63,6 +63,13 @@ return array(
 				'help' => '0 oznacza: wyświetl wszystkie tagi i żadnego nie zwijaj',
 			),
 		),
+		'article_panel' => array(
+			'_' => 'Otwieranie artykułów w widoku normalnym',
+			'below' => 'W panelu pod listą',
+			'help' => 'Na małych ekranach artykuły zawsze otwierają się na liście',
+			'none' => 'Na liście',
+			'side' => 'W panelu obok listy',
+		),
 		'darkMode' => array(
 			'_' => 'Tryb ciemny',
 			'auto' => 'Automatyczny',

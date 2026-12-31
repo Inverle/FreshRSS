@@ -29,6 +29,7 @@ class FreshRSS_configure_Controller extends FreshRSS_ActionController {
 	 *   - theme (default: Origin)
 	 *   - darkMode (default: auto)
 	 *   - content width (default: thin)
+	 *   - where articles open in the normal view (default: none, i.e. in the list)
 	 *   - display of read action in header
 	 *   - display of favorite action in header
 	 *   - display of date in header
@@ -60,6 +61,10 @@ class FreshRSS_configure_Controller extends FreshRSS_ActionController {
 			}
 			FreshRSS_Context::userConf()->darkMode = Minz_Request::paramString('darkMode') ?: 'auto';
 			FreshRSS_Context::userConf()->content_width = Minz_Request::paramString('content_width') ?: 'thin';
+			$articlePanel = Minz_Request::paramString('article_panel');
+			if (in_array($articlePanel, ['none', 'side', 'below'], true)) {
+				FreshRSS_Context::userConf()->article_panel = $articlePanel;
+			}
 			FreshRSS_Context::userConf()->topline_read = Minz_Request::paramBoolean('topline_read');
 			FreshRSS_Context::userConf()->topline_favorite = Minz_Request::paramBoolean('topline_favorite');
 			FreshRSS_Context::userConf()->topline_myLabels = Minz_Request::paramBoolean('topline_myLabels');

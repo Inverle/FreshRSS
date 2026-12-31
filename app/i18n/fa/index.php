@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'دیروز دریافت شد',
 		),
 		'rss_of' => ' فید RSS %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => ' جریان اصلی',
 		'title_fav' => ' موارد دلخواه',
 		'title_global' => ' نمای جهانی',

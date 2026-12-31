@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Received yesterday',	// TODO
 		),
 		'rss_of' => 'הזנת RSS של %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'הזנה ראשית',
 		'title_fav' => 'מועדפים',
 		'title_global' => 'תצוגה גלובלית',

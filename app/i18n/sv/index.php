@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Mottagen igår',
 		),
 		'rss_of' => 'RSS-flöde för %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Huvudflöde',
 		'title_fav' => 'Favoriter',
 		'title_global' => 'Global vy',

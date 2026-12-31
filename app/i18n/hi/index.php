@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'कल मिला',
 		),
 		'rss_of' => '%s की RSS फ़ीड',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'मुख्य स्ट्रीम',
 		'title_fav' => 'पसंदीदा',
 		'title_global' => 'ग्लोबल व्यू',

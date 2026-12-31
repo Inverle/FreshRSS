@@ -2409,6 +2409,48 @@ form[name="drag_queries"] .box-content > .alert-warn {
 	text-align: center;
 }
 
+/*=== Article panel (see frss.css, also for the media query) */
+
+@media screen and (scripting: enabled) and (min-width: 1000px) and (min-height: 500px) {
+	/* The sidebar is a flex column there: same place for the buttons as without it, where the margins collapse */
+	.article_panel_side .aside .stick.configure-feeds,
+	.article_panel_below .aside .stick.configure-feeds {
+		align-self: stretch;
+		margin-bottom: 0;
+	}
+
+	/* Narrow list: the date moves below the title, or it would take the place of the feed name */
+	.article_panel_side .flux .flux_header,
+	.article_panel_side .flux .flux_header.has-thumbnail.has-summary {
+		grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+		grid-template-areas: "icon site    read    fav     thumb"
+			"icon title   title   title   thumb"
+			"icon date    date    date    thumb"
+			"icon summary summary summary thumb";
+	}
+
+	/* Only the name is the link, not the space beside it */
+	.article_panel_side .flux .flux_header .websiteName {
+		justify-self: start;
+		max-width: 100%;
+	}
+
+	.article_panel_side .flux .flux_header .item .title {
+		overflow-wrap: anywhere;
+	}
+
+	.article_panel_side .flux .flux_header .item .date {
+		margin-top: 0.15rem;
+	}
+
+	/* As on phones. No added weight, so that Reed Compact keeps its own size */
+	:where(.article_panel_side) .flux .flux_header .item.thumbnail,
+	:where(.article_panel_side) .flux .flux_header .item.thumbnail.small,
+	:where(.article_panel_side) .flux .flux_header.has-thumbnail.has-summary li.thumbnail {
+		--thumb-h: 56px;
+	}
+}
+
 /*=== Opened article: serif reading view */
 .flux_content .content {
 	color: var(--text);

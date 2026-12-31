@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Dünən alınıb',
 		),
 		'rss_of' => '%s üçün RSS lenti',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Əsas axın',
 		'title_fav' => 'Seçilmişlər',
 		'title_global' => 'Qlobal görünüş',

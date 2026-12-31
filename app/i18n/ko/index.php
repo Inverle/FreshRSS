@@ -48,6 +48,7 @@ return array(
 			'yesterday' => '어제 수신됨',
 		),
 		'rss_of' => '%s의 피드',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => '메인 스트림',
 		'title_fav' => '즐겨찾기',
 		'title_global' => '전체 모드',

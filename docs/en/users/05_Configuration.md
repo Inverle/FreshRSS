@@ -82,6 +82,19 @@ Some people prefer short lines of text, while others prefer to maximize the avai
 * **Large** displays content up to a maximum width of 1000 pixels
 * **No limit** displays the content on 100% of the available space
 
+### Article panel
+
+In the normal view, an article opens in the list by default. It can also open in its own panel, which always stays at the same place:
+
+* **In a panel next to the list**, for three columns: feeds, list of articles, article. The article uses the full width of the panel, whatever the content width
+* **In a panel below the list**
+
+The list and the panel scroll separately. The keyboard scrolls the article after opening it, and the list again after closing it.
+
+In a panel, these reading settings have no effect: _Show articles unfolded by default_, _Stick the article to the top when opened_ and _Clicking outside of article text area closes the article_.
+
+In windows smaller than 1000 × 500 pixels, and when printing, articles are shown in the list, as with the default setting.
+
 ### Article icons
 
 Please note that this section only affects normal view.

@@ -184,7 +184,9 @@ $today = @strtotime('today');
 		call_user_func($this->callbackBeforePagination, $this, $nbEntries, $lastEntry);
 		$this->renderHelper('stream-footer');
 ?>
-</main><?php
+</main>
+<p class="article_panel_hint"><?= _t('index.feed.select_article') ?></p>
+<?php
 	else:
 		ob_end_clean();	//Discard the articles headers, as we have no articles
 ?>

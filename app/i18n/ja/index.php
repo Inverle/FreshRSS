@@ -48,6 +48,7 @@ return array(
 			'yesterday' => '昨日',
 		),
 		'rss_of' => '%sのRSSフィード',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'メイン',
 		'title_fav' => 'お気に入り',
 		'title_global' => 'グローバルビュー',

@@ -48,6 +48,7 @@ return array(
 			'yesterday' => '昨日接收',
 		),
 		'rss_of' => '%s 的订阅源',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => '首页',
 		'title_fav' => '收藏',
 		'title_global' => '全局视图',

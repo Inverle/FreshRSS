@@ -81,6 +81,8 @@ return array (
 	'theme' => 'Origine',
 	'darkMode' => 'auto',
 	'content_width' => 'thin',
+	# Where articles open in the normal view: 'none' (in the list)|'side'|'below'
+	'article_panel' => 'none',
 	'shortcuts' => array (
 		'actualize' => 'q',
 		'mark_read' => 'r',

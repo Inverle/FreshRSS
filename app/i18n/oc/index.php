@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Received yesterday',	// TODO
 		),
 		'rss_of' => 'Flux RSS de %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Flux màger',
 		'title_fav' => 'Favorits',
 		'title_global' => 'Vista generala',

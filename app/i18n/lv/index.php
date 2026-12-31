@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Received yesterday',	// TODO
 		),
 		'rss_of' => 'RSS plūsma %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Galvenā plūsma',
 		'title_fav' => 'Mīļākie',
 		'title_global' => 'Globālais skats',

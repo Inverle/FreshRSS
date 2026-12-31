@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'تم الاستلام أمس',
 		),
 		'rss_of' => 'خلاصة RSS الخاصة بـ %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'التدفق الرئيسي',
 		'title_fav' => 'المفضلة',
 		'title_global' => 'العرض الشامل',

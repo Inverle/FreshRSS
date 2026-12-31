@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Otrzymane wczoraj',
 		),
 		'rss_of' => 'Kanał RSS: %s',
+		'select_article' => 'Wybierz wiadomość, aby przeczytać ją tutaj',
 		'title' => 'Kanał główny',
 		'title_fav' => 'Ulubione',
 		'title_global' => 'Widok globalny',

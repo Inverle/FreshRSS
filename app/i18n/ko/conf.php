@@ -63,6 +63,13 @@ return array(
 				'help' => '0 으로 설정하면 모든 태그를 표시하고 숨기지 않습니다',
 			),
 		),
+		'article_panel' => array(
+			'_' => 'Open articles of the normal view',	// TODO
+			'below' => 'In a panel below the list',	// TODO
+			'help' => 'On small screens, articles always open in the list',	// TODO
+			'none' => 'In the list',	// TODO
+			'side' => 'In a panel next to the list',	// TODO
+		),
 		'darkMode' => array(
 			'_' => '자동 다크 모드',
 			'auto' => '자동',

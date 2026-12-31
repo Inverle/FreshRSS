@@ -110,3 +110,35 @@
 		display: none;
 	}
 }
+
+/* Next to the article panel, one line is too narrow: Reed's rows, with the smaller sizes of this theme */
+
+@media screen and (scripting: enabled) and (min-width: 1000px) and (min-height: 500px) {
+	/* The row no longer starts with the toggles */
+	.article_panel_side .flux .flux_header {
+		padding-inline-start: 0.75rem;
+	}
+
+	.article_panel_side .flux .flux_header .item .item-element,
+	.article_panel_side .flux .flux_header .item > a.title {
+		line-height: 1.3;
+	}
+
+	.article_panel_side .flux .flux_header .favicon {
+		margin-inline-start: 0;
+	}
+
+	.article_panel_side .flux .flux_header .websiteName {
+		width: auto;
+	}
+
+	.article_panel_side .flux .flux_header .item > a.title {
+		margin-top: 0.2rem;
+		display: -webkit-box;
+		white-space: normal;
+	}
+
+	.article_panel_side .flux .flux_header .item .summary {
+		padding-inline-start: 0;
+	}
+}

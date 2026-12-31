@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Received yesterday',	// IGNORE
 		),
 		'rss_of' => 'RSS feed of %s',	// IGNORE
+		'select_article' => 'Select an article to read it here',	// IGNORE
 		'title' => 'Main stream',	// IGNORE
 		'title_fav' => 'Favorites',
 		'title_global' => 'Global view',	// IGNORE

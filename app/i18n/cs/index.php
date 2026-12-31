@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Received yesterday',	// TODO
 		),
 		'rss_of' => 'Kanál RSS %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Hlavní kanál',
 		'title_fav' => 'Oblíbené',
 		'title_global' => 'Zobrazení přehledu',

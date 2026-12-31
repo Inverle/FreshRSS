@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Tegnap beérkezett',
 		),
 		'rss_of' => 'RSS hírforrás %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Minden cikk',
 		'title_fav' => 'Kedvencek',
 		'title_global' => 'Globális nézet',

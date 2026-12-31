@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Отримано вчора',
 		),
 		'rss_of' => 'RSS-стрічка %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Головний потік',
 		'title_fav' => 'Вподобані',
 		'title_global' => 'Глобальний показ',

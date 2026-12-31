@@ -78,7 +78,8 @@
 		<meta name="robots" content="noindex,nofollow" />
 <?php } ?>
 	</head>
-	<body class="<?= Minz_Request::actionName() ?>">
+	<body class="<?= Minz_Request::actionName() ?><?=
+		Minz_Request::is('index', 'normal') ? ' article_panel_' . FreshRSS_Context::userConf()->article_panel : '' ?>">
 <?php
 	if (!Minz_Request::paramBoolean('ajax')) {
 		flush();

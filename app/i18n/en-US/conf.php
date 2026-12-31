@@ -63,6 +63,13 @@ return array(
 				'help' => '0 means: show all tags and do not collapse them',	// IGNORE
 			),
 		),
+		'article_panel' => array(
+			'_' => 'Open articles of the normal view',	// IGNORE
+			'below' => 'In a panel below the list',	// IGNORE
+			'help' => 'On small screens, articles always open in the list',	// IGNORE
+			'none' => 'In the list',	// IGNORE
+			'side' => 'In a panel next to the list',	// IGNORE
+		),
 		'darkMode' => array(
 			'_' => 'Automatic dark mode',	// IGNORE
 			'auto' => 'Auto',	// IGNORE

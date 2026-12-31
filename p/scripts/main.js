@@ -76,6 +76,9 @@ function badAjax(reload) {
 }
 
 function needsScroll(elem) {
+	if (getListWithPanel()) {	// See placeArticleMenu()
+		return 0;
+	}
 	const winBottom = document.scrollingElement.scrollTop + document.scrollingElement.clientHeight;
 	const elemTop = elem.offsetParent.offsetTop + elem.offsetTop;
 	const elemBottom = elemTop + elem.offsetHeight;
@@ -83,6 +86,21 @@ function needsScroll(elem) {
 		return elemTop - (document.scrollingElement.clientHeight / 2);
 	}
 	return 0;
+}
+
+/** @returns the list of articles when it scrolls on its own next to the panel of the article (see `article_panel` in frss.css), or null */
+function getListWithPanel() {
+	const stream = document.getElementById('stream');
+	return stream && getComputedStyle(stream).overflowY === 'auto' ? stream : null;
+}
+
+function getScrollBox() {
+	return context.current_view === 'global' ? document.getElementById('panel') : getListWithPanel() || document.scrollingElement;
+}
+
+function isScrolledPast(div, margin = 0) {
+	const list = getListWithPanel();
+	return div.offsetHeight > 0 && div.getBoundingClientRect().bottom < (list ? list.getBoundingClientRect().top : 0) - margin;
 }
 
 function str2int(str) {
@@ -217,7 +235,7 @@ function removeArticle(div) {
 		dirty = true;
 		p.remove();
 	}
-	if (div.offsetHeight > 0 && div.offsetParent.offsetTop + div.offsetTop + div.offsetHeight < scrollTop) {
+	if (isScrolledPast(div)) {
 		scrollTop -= div.offsetHeight;
 		dirty = true;
 	}
@@ -502,6 +520,12 @@ function focusArticleContent(new_active) {
 	new_active.querySelector('a.go_website')?.focus({ focusVisible: false, preventScroll: true });
 }
 
+function focusList(list) {
+	// To scroll the list using the keyboard
+	list.tabIndex = 0;
+	list.focus({ focusVisible: false, preventScroll: true });
+}
+
 function toggleContent(new_active, old_active, skipping) {
 	// If skipping, move current without activating or marking as read
 	if (!new_active) {
@@ -568,7 +592,13 @@ function toggleContent(new_active, old_active, skipping) {
 		}
 	}
 
-	if (context.sticky_post || header_above_viewport) {	// Stick the article to the top when opened, or when header is off-screen
+	const list = getListWithPanel();
+	if (list) {	// The article has its own panel: only keep its header visible in the list
+		new_active.scrollIntoView({ block: 'nearest' });
+		if (!new_active.classList.contains('active')) {
+			focusList(list);
+		}
+	} else if (context.sticky_post || header_above_viewport) {	// Stick the article to the top when opened, or when header is off-screen
 		let new_pos = new_active.offsetParent.offsetTop + new_active.offsetTop - nav_menu_height;
 
 		if (prev_article && prev_article.offsetParent && new_active.offsetTop - prev_article.offsetTop <= 150) {
@@ -925,6 +955,49 @@ function show_share_menu(el) {
 	return true;
 }
 
+/** The list and the panel of the article scroll on their own: keep the menu inside, above its button when there is more room */
+function placeArticleMenu() {
+	const menu = document.querySelector('.flux .dropdown-target:target ~ .dropdown-menu');
+	if (!menu) {
+		return;
+	}
+	const scrollable = menu.querySelector('.dropdown-menu-scrollable') || menu;
+	menu.classList.remove('arrow-bottom');
+	menu.style.translate = scrollable.style.maxHeight = scrollable.style.overflow = '';
+	const list = getListWithPanel();
+	if (!list) {
+		return;
+	}
+
+	const box = menu.closest('.flux_content') || list;
+	const dropdown = menu.parentElement;
+	const height = menu.offsetHeight;
+	const room = () => {
+		const top = box.getBoundingClientRect().top;
+		return {
+			above: dropdown.getBoundingClientRect().top - top - 10,
+			below: top + box.clientHeight - menu.getBoundingClientRect().top - 10,
+		};
+	};
+	dropdown.scrollIntoView({ block: 'nearest' });
+	if (box === list && Math.max(room().above, room().below) < height) {
+		dropdown.scrollIntoView();	// Low list: make as much room as possible
+	}
+
+	const { above, below } = room();
+	menu.classList.toggle('arrow-bottom', height > below && above > below);
+	const excess = height - Math.max(above, below);
+	if (excess > 0) {
+		scrollable.style.maxHeight = (parseFloat(getComputedStyle(scrollable).height) - excess) + 'px';
+		scrollable.style.overflow = 'hidden auto';
+	}
+
+	const left = box.getBoundingClientRect().left + box.clientLeft;
+	const { left: menuLeft, right: menuRight } = menu.getBoundingClientRect();
+	// E.g. article in another direction than the interface
+	menu.style.translate = (Math.max(0, left - menuLeft) - Math.max(0, menuRight - left - box.clientWidth)) + 'px';
+}
+
 async function mylabels(key) {
 	const mylabelsDropdown = document.querySelector('.flux.current.active .dropdown-target[id^="dropdown-labels"]');
 
@@ -1004,11 +1077,8 @@ function onScroll() {
 		return;
 	}
 	if (context.auto_mark_scroll) {
-		const hidden_px = -5; // negative = pixels over the edge
-		const minTop = hidden_px + box_to_follow.scrollTop;
 		document.querySelectorAll('.not_read:not(.keep_unread)').forEach(function (div) {
-			if (div.offsetHeight > 0 &&
-					div.offsetParent.offsetTop + div.offsetTop + div.offsetHeight < minTop) {
+			if (isScrolledPast(div, 5)) {
 				mark_read(div, true, true);
 			}
 		});
@@ -1043,11 +1113,20 @@ function debouncedOnScroll() {
 
 function init_posts() {
 	if (context.auto_load_more || context.auto_mark_scroll || context.auto_remove_article) {
-		box_to_follow = context.current_view === 'global' ? document.getElementById('panel') : document.scrollingElement;
-		(box_to_follow === document.scrollingElement ? window : box_to_follow).onscroll = debouncedOnScroll;
-		window.addEventListener('resize', debouncedOnScroll);
+		const followScrollBox = () => {	// Can change with the size of the window
+			box_to_follow = getScrollBox();
+			(box_to_follow === document.scrollingElement ? window : box_to_follow).onscroll = debouncedOnScroll;
+		};
+		followScrollBox();
+		window.addEventListener('resize', () => { followScrollBox(); debouncedOnScroll(); });
 		onScroll();
 	}
+
+	const list = getListWithPanel();
+	if (list && document.activeElement === document.body) {
+		focusList(list);
+	}
+	window.addEventListener('hashchange', placeArticleMenu);
 
 	if (!navigator.share && document.styleSheets.length > 0) {
 		// https://developer.mozilla.org/docs/Web/API/Navigator/share
@@ -1800,8 +1879,8 @@ function init_stream(stream) {
 			if (ev.target.closest('.reader, .content, .item.website, .item.link > a, .dropdown')) {
 				return true;
 			}
-			if ((!context.sides_close_article && ev.target.matches('.flux_content')) || ev.target.closest('footer')) {
-				// setting for not-closing after clicking outside article area
+			if (((!context.sides_close_article || getListWithPanel()) && ev.target.matches('.flux_content')) || ev.target.closest('footer')) {
+				// setting for not-closing after clicking outside article area; never in a panel, where this is also its scrollbar
 				return false;
 			}
 			const old_active = document.querySelector('.flux.current');
@@ -1947,6 +2026,12 @@ function init_nav_entries() {
 			return false;
 		};
 		nav_entries.querySelector('.up').onclick = function (e) {
+			const list = getListWithPanel();
+			if (list) {
+				const article = list.querySelector('.flux.active > .flux_content');
+				(article && article.scrollTop > 0 ? article : list).scrollTop = 0;
+				return false;
+			}
 			const active_item = (document.querySelector('.flux.current') || document.querySelector('.flux'));
 			const windowTop = document.scrollingElement.scrollTop;
 			const item_top = active_item.offsetParent.offsetTop + active_item.offsetTop;
@@ -2073,6 +2158,7 @@ async function loadDynamicTags(div) {
 			dropdown.appendChild(emptyItem);
 		}
 	}
+	placeArticleMenu();
 }
 
 // <actualize>
@@ -2542,7 +2628,7 @@ function load_more_posts() {
 			return;
 		}
 		if (context.sort === 'rand') {
-			document.scrollingElement.scrollTop = 0;
+			getScrollBox().scrollTop = 0;
 			remove_existing_posts();
 		}
 

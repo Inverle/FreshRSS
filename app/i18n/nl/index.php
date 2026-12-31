@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Gisteren ontvangen',
 		),
 		'rss_of' => 'RSS-feed van %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Overzicht',
 		'title_fav' => 'Favorieten',
 		'title_global' => 'Globale weergave',

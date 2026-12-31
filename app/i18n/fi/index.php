@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Saapuneet eilen',
 		),
 		'rss_of' => 'Sivuston %s RSS-syöte',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Pääsyötevirta',
 		'title_fav' => 'Suosikit',
 		'title_global' => 'Yleisnäkymä',

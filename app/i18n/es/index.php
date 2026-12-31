@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Recibido ayer',
 		),
 		'rss_of' => 'Fuente RSS de %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Bandeja principal',
 		'title_fav' => 'Favoritos',
 		'title_global' => 'Vista global',

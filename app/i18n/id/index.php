@@ -48,6 +48,7 @@ return array(
 			'yesterday' => 'Diterima kemarin',
 		),
 		'rss_of' => 'Umpan RSS untuk %s',
+		'select_article' => 'Select an article to read it here',	// TODO
 		'title' => 'Bagian Utama',
 		'title_fav' => 'Favorit',
 		'title_global' => 'Tampilan Global',

@@ -63,6 +63,13 @@ return array(
 				'help' => '0 bedeutet, dass alle Tags angezeigt und nicht eingeklappt werden',
 			),
 		),
+		'article_panel' => array(
+			'_' => 'Open articles of the normal view',	// TODO
+			'below' => 'In a panel below the list',	// TODO
+			'help' => 'On small screens, articles always open in the list',	// TODO
+			'none' => 'In the list',	// TODO
+			'side' => 'In a panel next to the list',	// TODO
+		),
 		'darkMode' => array(
 			'_' => 'Automatischer Dunkel-Modus',
 			'auto' => 'Automatisch',

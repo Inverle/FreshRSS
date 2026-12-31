@@ -63,6 +63,13 @@ return array(
 				'help' => '0 代表顯示所有標籤並且不摺疊它們',
 			),
 		),
+		'article_panel' => array(
+			'_' => 'Open articles of the normal view',	// TODO
+			'below' => 'In a panel below the list',	// TODO
+			'help' => 'On small screens, articles always open in the list',	// TODO
+			'none' => 'In the list',	// TODO
+			'side' => 'In a panel next to the list',	// TODO
+		),
 		'darkMode' => array(
 			'_' => '自動黑暗模式',
 			'auto' => '自動',

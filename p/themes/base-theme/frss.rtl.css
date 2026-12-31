@@ -881,6 +881,10 @@ input[type="checkbox"]:focus-visible {
 	transform: rotate(-45deg);
 }
 
+.flux .dropdown-menu.arrow-bottom {
+	bottom: 100%;
+}
+
 .dropdown-menu.arrow-bottom::after {
 	top: unset;
 	transform: rotate(-225deg);
@@ -2994,6 +2998,227 @@ html.slider-active {
 
 	#slider.active:target + #close-slider {
 		display: none;
+	}
+}
+
+/*=== Article panel, next to or below the list of the normal view */
+.article_panel_hint {
+	display: none;
+}
+
+@media screen and (scripting: enabled) and (min-width: 1000px) and (min-height: 500px) {
+	body.article_panel_side,
+	body.article_panel_below {
+		display: flex;
+		flex-direction: column;
+
+		#global {
+			display: grid;
+			position: relative;
+			flex: 1;
+			height: auto;
+			min-height: 0;
+			align-items: stretch;
+		}
+
+		#global::before {	/* Empty panel, behind the hint */
+			content: "";
+			grid-area: article;
+			border: 0 solid var(--frss-border-color);
+		}
+
+		#global > .article_panel_hint {
+			margin: 0;
+			padding: 1rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 0.75rem;
+			grid-area: article;
+			place-self: center;
+			text-align: center;
+		}
+
+		#stream:has(.flux.active) ~ .article_panel_hint {
+			visibility: hidden;
+		}
+
+		.article_panel_hint::before {
+			content: "";
+			background: currentcolor;
+			width: 3rem;
+			height: 3rem;
+			mask: url("../icons/view-reader.svg") center / contain no-repeat;
+			opacity: 0.35;
+		}
+
+		#global > .nav_menu {
+			grid-area: menu;
+		}
+
+		#global > .aside:not(.is-hidden) {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			grid-area: aside;
+		}
+
+		.mark-read-aside {
+			display: contents;
+		}
+
+		.aside .tree {
+			align-self: stretch;
+			min-height: 0;
+			max-height: none;
+		}
+
+		#global > #stream {
+			container-type: normal;	/* It would contain the panel in older browsers */
+			grid-area: list;
+			align-self: stretch;
+			overflow-y: auto;
+		}
+
+		#stream,
+		.flux_content {
+			scrollbar-color: color-mix(in srgb, currentcolor 30%, transparent) transparent;	/* Also for dark themes */
+		}
+
+		.transition {
+			position: relative;	/* For the name of the category or feed */
+		}
+
+		.flux:not(.active) > .flux_content {
+			display: none;
+		}
+
+		.flux.active > .flux_content {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			flex-wrap: wrap;
+			align-content: space-between;	/* The last line of a short article is at the bottom of the panel */
+			container: main / inline-size;
+			grid-area: article;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+		}
+
+		.flux.active > .flux_content > * {
+			min-width: 0;
+			min-height: 0;
+			flex: 1 1 100%;
+		}
+
+		.flux_content .bottom > .item {
+			padding: 0;
+			display: flex;
+			align-items: center;
+		}
+
+		.flux_content .bottom > .item > .dropdown {
+			padding: 0;
+		}
+
+		/* The same space around each item, which is also part of its click area */
+		.flux_content .bottom > .item > a,
+		.flux_content .bottom > .item > .dropdown > .dropdown-toggle {
+			padding: var(--frss-padding-top-bottom) var(--frss-padding-flux-items);
+			display: flex;
+			flex: 1;
+			align-items: center;
+			justify-content: center;
+			min-height: 1lh;
+			gap: 0.5rem;
+		}
+
+		.flux_content .bottom .dropdown-toggle .icon {
+			margin: 0;
+		}
+
+		.flux_content .bottom > .share {
+			margin-inline-end: auto;	/* The date and the link are at the end */
+		}
+
+		.flux_content .bottom > .date {
+			flex-shrink: 1;	/* A long date takes two lines in a narrow panel */
+		}
+
+		.flux_content .bottom > .date > time {
+			padding-block: 0;
+			padding-inline: var(--frss-padding-flux-items) calc(var(--frss-padding-flux-items) - 0.25em);	/* A space follows */
+			text-align: end;
+		}
+	}
+
+	body.article_panel_side .content {
+		max-width: none;	/* The panel already limits the width */
+	}
+
+	body.article_panel_side .transition .name {
+		display: none;	/* No room next to the date */
+	}
+
+	/* The list is too narrow for a single line per article: the feed and the buttons, then the title */
+	body.article_panel_side .flux_header {
+		flex-wrap: wrap;
+
+		&::after {	/* Line break */
+			content: "";
+			flex-basis: 100%;
+		}
+
+		.item.website {
+			flex: 1;
+			min-width: 0;
+			max-width: max-content;
+		}
+
+		.item.titleAuthorSummaryDate + .item {	/* Free space, where a click opens the article */
+			margin-inline-start: auto;
+		}
+
+		.item.thumbnail,
+		.item.titleAuthorSummaryDate {
+			order: 1;
+		}
+
+		.item.titleAuthorSummaryDate {
+			padding: 0 var(--frss-padding-flux-items) var(--frss-padding-top-bottom);
+			flex-basis: 50%;
+			grid-template: "title" "date" "summary" / minmax(0, 1fr);
+		}
+
+		.item .title,
+		.item .date {
+			padding: 0;
+			text-align: right;
+			white-space: normal;
+		}
+
+		.item .title {
+			justify-self: start;
+		}
+	}
+
+	body.article_panel_side #global {
+		grid-template: "aside menu menu" auto
+			"aside list article" minmax(0, 1fr) / auto minmax(0, 2fr) minmax(0, 3fr);
+
+		&::before {
+			border-right-width: 1px;
+		}
+	}
+
+	body.article_panel_below #global {
+		grid-template: "aside menu" auto
+			"aside list" minmax(0, 2fr)
+			"aside article" minmax(0, 3fr) / auto minmax(0, 1fr);
+
+		&::before {
+			border-top-width: 1px;
+		}
 	}
 }
 
